@@ -1,0 +1,5 @@
+# Dependências usadas apenas em desenvolvimento e CI.
+# Instalar com:  pip install -r requirements.txt -r requirements-dev.txt
+
+-r requirements.txt
+pytest>=7.0

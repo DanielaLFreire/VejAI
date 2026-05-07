@@ -1,0 +1,35 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Variáveis de ambiente e secrets — NÃO COMMITAR
+.env
+.env.local
+.streamlit/secrets.toml
+
+# Logs de uso — geram a cada execução, não commitar
+logs/
+*.jsonl
+
+# Relatórios de execução de testes — geram a cada run, não commitar
+relatorios/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Arquivos de teste local
+*.pdf
+!exemplos/*.pdf

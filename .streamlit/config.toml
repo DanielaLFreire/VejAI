@@ -1,0 +1,32 @@
+# =============================================================================
+# Configuração do Streamlit
+# Documentação: https://docs.streamlit.io/library/advanced-features/configuration
+#
+# Este arquivo define tema, comportamento do servidor e opções de UI.
+# Os títulos das páginas em si (Início, Análise de documento) ficam no
+# app.py via st.Page(title=...) — Streamlit não suporta defini-los aqui.
+# =============================================================================
+
+[theme]
+# Cores do tema. Combinam com a logo institucional (vermelho TJSP).
+primaryColor = "#dc2626"           # vermelho do "AI" no logo
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f9"
+textColor = "#1e293b"
+font = "sans serif"
+
+[browser]
+# Não envia telemetria de uso para o Streamlit.
+gatherUsageStats = false
+
+[client]
+# Mostra erros detalhados em desenvolvimento. Em produção, considere
+# mudar para "stacktrace" ou "type" para não vazar detalhes técnicos.
+showErrorDetails = true
+
+[server]
+# Tamanho máximo de upload em MB. Padrão Streamlit é 200MB.
+# Documentos jurídicos extensos podem precisar mais.
+#maxUploadSize = 50
+# Não faz cache automático no disco — preserva privacidade dos PDFs.
+enableStaticServing = false
