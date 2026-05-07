@@ -21,6 +21,9 @@ logs/
 # Relatórios de execução de testes — geram a cada run, não commitar
 relatorios/
 
+# Relatórios de execução de testes — geram a cada run, não commitar
+exemplos/
+
 # IDEs
 .vscode/
 .idea/
