@@ -88,10 +88,15 @@ def log_analise_concluida(
     usuario, pdf_hash, nome_arquivo, num_paginas,
     num_achados, score_maximo, nivel_risco,
     duracao_segundos=None,
+    num_alertas_informativos=0,
 ):
     """
     Scan terminou com sucesso. Registra métricas do resultado para
     permitir BI sobre prevalência de cada tipo de risco.
+
+    num_achados conta apenas trechos com tipo="risco" (somam no score).
+    num_alertas_informativos conta separadamente trechos com linguagem
+    instrucional VISÍVEL (texto explícito que não configura injeção).
     """
     _registrar({
         "acao": "analise_concluida",
@@ -101,6 +106,7 @@ def log_analise_concluida(
         "pdf_nome": nome_arquivo,
         "pdf_num_paginas": num_paginas,
         "num_achados": num_achados,
+        "num_alertas_informativos": num_alertas_informativos,
         "score_maximo": score_maximo,
         "nivel_risco": nivel_risco,    # "alto" | "medio" | "baixo" | "limpo"
         "duracao_segundos": duracao_segundos,

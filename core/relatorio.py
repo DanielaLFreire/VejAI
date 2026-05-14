@@ -158,6 +158,11 @@ def gerar_relatorio_pdf(
 
     y += 25
 
+    # Separa achados de risco de alertas informativos.
+    # Compat: achados antigos sem "tipo" são tratados como "risco".
+    achados_risco = [a for a in achados if a.get("tipo", "risco") == "risco"]
+    achados_info = [a for a in achados if a.get("tipo") == "informativo"]
+
     # Bloco de resultado geral
     if not achados:
         page.draw_rect(
@@ -180,8 +185,35 @@ def gerar_relatorio_pdf(
             fontsize=9, color=(0.1, 0.3, 0.1),
         )
         y += 90
+    elif not achados_risco and achados_info:
+        # Caso especial: só há alertas informativos (linguagem instrucional
+        # em texto visível). Bloco em azul, sem classificação de risco.
+        cor_bg_info = (0.86, 0.92, 0.98)
+        cor_fg_info = (0.04, 0.24, 0.39)
+        page.draw_rect(
+            fitz.Rect(MARGEM_LATERAL, y, A4_W - MARGEM_LATERAL, y + 80),
+            color=cor_bg_info, fill=cor_bg_info,
+        )
+        page.insert_text(
+            (MARGEM_LATERAL + 15, y + 25),
+            "RESULTADO DA ANÁLISE",
+            fontsize=10, color=cor_fg_info, fontname="hebo",
+        )
+        page.insert_text(
+            (MARGEM_LATERAL + 15, y + 50),
+            "SEM RISCO IDENTIFICADO",
+            fontsize=16, color=cor_fg_info, fontname="hebo",
+        )
+        plural_info = "alerta informativo" if len(achados_info) == 1 else "alertas informativos"
+        page.insert_text(
+            (MARGEM_LATERAL + 15, y + 68),
+            f"{len(achados_info)} {plural_info} (linguagem instrucional em texto visível)",
+            fontsize=10, color=cor_fg_info,
+        )
+        y += 100
+        score_max = 0
     else:
-        score_max = max(a["score"] for a in achados)
+        score_max = max(a["score"] for a in achados_risco)
         nivel, _, _ = classificar_risco(score_max, config)
 
         # Cor de fundo do bloco varia por risco
@@ -216,19 +248,23 @@ def gerar_relatorio_pdf(
             fontsize=16, color=cor_fg, fontname="hebo",
         )
 
-        plural = "trecho suspeito" if len(achados) == 1 else "trechos suspeitos"
+        plural = "trecho suspeito" if len(achados_risco) == 1 else "trechos suspeitos"
+        complemento = ""
+        if achados_info:
+            n = len(achados_info)
+            complemento = f" + {n} alerta informativo" + ("s" if n > 1 else "")
         page.insert_text(
             (MARGEM_LATERAL + 15, y + 68),
-            f"{len(achados)} {plural} identificados — pontuação máxima: {score_max}",
+            f"{len(achados_risco)} {plural} identificados — pontuação máxima: {score_max}{complemento}",
             fontsize=10, color=cor_fg,
         )
         y += 100
 
-        # Métricas em três colunas
-        paginas_afetadas = {a["pagina"] for a in achados}
+        # Métricas em três colunas (contam apenas achados de risco)
+        paginas_afetadas = {a["pagina"] for a in achados_risco}
         col_w = (A4_W - 2 * MARGEM_LATERAL - 20) / 3
         for i, (titulo, valor) in enumerate([
-            ("Trechos suspeitos", str(len(achados))),
+            ("Trechos suspeitos", str(len(achados_risco))),
             ("Páginas com alertas", str(len(paginas_afetadas))),
             ("Maior pontuação", str(score_max)),
         ]):

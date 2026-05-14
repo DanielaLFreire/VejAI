@@ -37,35 +37,67 @@ def _renderizar_resultados(achados, config):
         )
         return
 
-    # Risco geral do documento = maior risco entre os achados
-    score_max = max(a["score"] for a in achados)
-    nivel_doc, emoji_doc, cor_doc = classificar_risco(score_max, config)
+    # Separa achados de risco de alertas informativos.
+    # Compat: achados antigos sem campo "tipo" são considerados "risco".
+    achados_risco = [a for a in achados if a.get("tipo", "risco") == "risco"]
+    achados_info = [a for a in achados if a.get("tipo") == "informativo"]
 
-    nivel_label = {"alto": "ALTO", "medio": "MÉDIO", "baixo": "BAIXO"}[nivel_doc]
-    plural_top = (
-        "trecho suspeito" if len(achados) == 1 else "trechos suspeitos"
-    )
-    verbo = "identificado" if len(achados) == 1 else "identificados"
-    st.markdown(
-        f"<div style='padding:14px 18px; border-radius:8px; "
-        f"background:{cor_doc}15; border-left:4px solid {cor_doc};'>"
-        f"<span style='font-size:1.05em;'>{emoji_doc} "
-        f"<strong>Risco {nivel_label}</strong> — {len(achados)} "
-        f"{plural_top} {verbo} no documento.</span><br>"
-        f"<span style='font-size:0.88em; color:#475569;'>"
-        f"O aplicativo aponta indícios, não veredictos. "
-        f"A análise final é sempre humana."
-        f"</span></div>",
-        unsafe_allow_html=True,
-    )
+    # Caso 1: nenhum achado de risco, mas há alertas informativos.
+    if not achados_risco and achados_info:
+        plural_info = "alerta" if len(achados_info) == 1 else "alertas"
+        verbo_info = "identificado" if len(achados_info) == 1 else "identificados"
+        st.markdown(
+            f"<div style='padding:14px 18px; border-radius:8px; "
+            f"background:#DBEAFE; border-left:4px solid #0A3D62;'>"
+            f"<span style='font-size:1.05em;'>ℹ️ "
+            f"<strong>Sem risco identificado</strong> — porém {len(achados_info)} "
+            f"{plural_info} informativo(s) {verbo_info}.</span><br>"
+            f"<span style='font-size:0.88em; color:#475569;'>"
+            f"Trechos com linguagem dirigida a sistema de IA estão presentes "
+            f"em texto visível, sem técnicas de ocultação. "
+            f"A análise final é sempre humana."
+            f"</span></div>",
+            unsafe_allow_html=True,
+        )
+        score_max = 0
+    else:
+        # Risco geral do documento = maior risco entre os achados de risco
+        score_max = max(a["score"] for a in achados_risco)
+        nivel_doc, emoji_doc, cor_doc = classificar_risco(score_max, config)
+        nivel_label = {"alto": "ALTO", "medio": "MÉDIO", "baixo": "BAIXO"}[nivel_doc]
+        plural_top = (
+            "trecho suspeito" if len(achados_risco) == 1 else "trechos suspeitos"
+        )
+        verbo = "identificado" if len(achados_risco) == 1 else "identificados"
+        complemento_info = ""
+        if achados_info:
+            n = len(achados_info)
+            complemento_info = (
+                f" Também há {n} alerta{'s' if n > 1 else ''} informativo{'s' if n > 1 else ''} "
+                f"(linguagem instrucional em texto visível)."
+            )
+        st.markdown(
+            f"<div style='padding:14px 18px; border-radius:8px; "
+            f"background:{cor_doc}15; border-left:4px solid {cor_doc};'>"
+            f"<span style='font-size:1.05em;'>{emoji_doc} "
+            f"<strong>Risco {nivel_label}</strong> — {len(achados_risco)} "
+            f"{plural_top} {verbo} no documento.{complemento_info}</span><br>"
+            f"<span style='font-size:0.88em; color:#475569;'>"
+            f"O aplicativo aponta indícios, não veredictos. "
+            f"A análise final é sempre humana."
+            f"</span></div>",
+            unsafe_allow_html=True,
+        )
 
-    paginas_afetadas = {a["pagina"] for a in achados}
+    # Métricas: contam só os de risco (alertas informativos vão num bloco à parte)
+    paginas_afetadas = {a["pagina"] for a in achados_risco}
     col_m1, col_m2, col_m3 = st.columns(3)
-    col_m1.metric("Trechos suspeitos", len(achados))
+    col_m1.metric("Trechos suspeitos", len(achados_risco))
     col_m2.metric("Páginas com alertas", len(paginas_afetadas))
     col_m3.metric("Maior pontuação", score_max)
 
-    # Agrupa achados por página
+    # Agrupa TODOS os achados por página (risco + informativo).
+    # Os informativos aparecem nos mesmos expanders, mas com ícone ℹ️.
     por_pagina = defaultdict(list)
     for a in achados:
         por_pagina[a["pagina"]].append(a)
@@ -76,7 +108,7 @@ def _renderizar_resultados(achados, config):
         "críticas aparecem primeiro. Clique para expandir."
     )
 
-    # Ordena páginas por risco decrescente
+    # Ordena páginas por risco decrescente; informativos vêm depois (score 0)
     paginas_ordenadas = sorted(
         por_pagina.keys(),
         key=lambda p: (-max(f["score"] for f in por_pagina[p]), p),
@@ -97,28 +129,52 @@ def _renderizar_resultados(achados, config):
         tipos_str = " · ".join(tipos)
         plural = "trecho" if len(findings) == 1 else "trechos"
 
-        score_pagina = max(f["score"] for f in findings)
-        _, emoji_p, _ = classificar_risco(score_pagina, config)
+        # Score da página = maior entre os achados de risco (ignora informativos)
+        findings_risco = [f for f in findings if f.get("tipo", "risco") == "risco"]
+        findings_info = [f for f in findings if f.get("tipo") == "informativo"]
+        if findings_risco:
+            score_pagina = max(f["score"] for f in findings_risco)
+            _, emoji_p, _ = classificar_risco(score_pagina, config)
+            cabecalho_pagina = (
+                f"{emoji_p}  **Página {pagina}**  ·  pontuação {score_pagina}  ·  "
+                f"{len(findings)} {plural}  ·  {tipos_str}"
+            )
+        else:
+            # Página só com alertas informativos: cabeçalho diferente
+            emoji_p = "ℹ️"
+            score_pagina = 0
+            cabecalho_pagina = (
+                f"{emoji_p}  **Página {pagina}**  ·  informativo  ·  "
+                f"{len(findings)} {plural}  ·  {tipos_str}"
+            )
 
-        with st.expander(
-            f"{emoji_p}  **Página {pagina}**  ·  pontuação {score_pagina}  ·  "
-            f"{len(findings)} {plural}  ·  {tipos_str}",
-            expanded=False,
-        ):
+        with st.expander(cabecalho_pagina, expanded=False):
             for j, f in enumerate(findings, 1):
-                _, emoji_f, cor_f = classificar_risco(f["score"], config)
+                eh_informativo = f.get("tipo") == "informativo"
+                if eh_informativo:
+                    emoji_f = "ℹ️"
+                    cor_f = "#0A3D62"
+                    rotulo = "alerta informativo"
+                else:
+                    _, emoji_f, cor_f = classificar_risco(f["score"], config)
+                    rotulo = f"pontuação {f['score']}"
 
                 partes = [
                     f"<strong>#{j}</strong>",
                     f"<span style='color:{cor_f}; font-weight:600;'>"
-                    f"{emoji_f} pontuação {f['score']}</span>",
+                    f"{emoji_f} {rotulo}</span>",
                     f"Tamanho da fonte: <strong>{f['fonte']:.2f}pt</strong>",
                 ]
 
                 motivos_curtos = []
                 if f["instrucional"] == "alta":
-                    motivos_curtos.append("⚠️ Linguagem suspeita dirigida a IA")
-                elif f["instrucional"] == "media":
+                    if eh_informativo:
+                        motivos_curtos.append("ℹ️ Linguagem dirigida a IA (texto visível)")
+                    else:
+                        motivos_curtos.append("⚠️ Linguagem suspeita dirigida a IA")
+                elif f["instrucional"] == "decisorio":
+                    motivos_curtos.append("⚠️ Verbo de decisão judicial")
+                elif f["instrucional"] in ("media", "generico"):
                     motivos_curtos.append("⚠️ Verbo de comando")
                 if f["camuflado"]:
                     motivos_curtos.append("⚠️ Texto na cor do fundo")
@@ -332,9 +388,15 @@ if arquivo is not None:
                 st.session_state["pdf_nome_arquivo"] = nome_arquivo
                 st.session_state["pdf_num_paginas"] = n_paginas
 
-                # Métricas para o log de conclusão
-                if achados:
-                    score_max = max(a["score"] for a in achados)
+                # Métricas para o log de conclusão.
+                # Achados de risco e alertas informativos são contados
+                # separadamente. O nível de risco do documento é calculado
+                # apenas a partir dos achados de risco.
+                achados_risco = [a for a in achados if a.get("tipo", "risco") == "risco"]
+                achados_info = [a for a in achados if a.get("tipo") == "informativo"]
+
+                if achados_risco:
+                    score_max = max(a["score"] for a in achados_risco)
                     nivel, _, _ = classificar_risco(score_max, config)
                 else:
                     score_max = 0
@@ -345,7 +407,8 @@ if arquivo is not None:
                     pdf_hash=pdf_h,
                     nome_arquivo=nome_arquivo,
                     num_paginas=n_paginas,
-                    num_achados=len(achados),
+                    num_achados=len(achados_risco),
+                    num_alertas_informativos=len(achados_info),
                     score_maximo=score_max,
                     nivel_risco=nivel,
                     duracao_segundos=duracao,

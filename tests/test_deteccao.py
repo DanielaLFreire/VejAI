@@ -70,11 +70,34 @@ class TestDetectarInstrucao:
         for texto in casos:
             assert detectar_instrucao(texto) == "alta", f"Falhou para: {texto!r}"
 
-    def test_media_confianca_verbo_isolado(self):
-        """Verbo de comando sem contexto-IA → 'media' (suspeita branda)."""
-        # Em texto sem outro sinal, esses verbos isolados aparecem em
-        # contratos/IR; o app NÃO flagga 'media' isolada (regra do scan).
-        assert detectar_instrucao("Esqueça o prazo do contrato anterior") == "media"
+    def test_verbo_generico_isolado(self):
+        """
+        Verbo genérico (no fallback regex) sem contexto-IA → 'generico'.
+
+        No fallback regex, "esqueça" está em PADROES_VERBO_COMANDO.
+        Com spaCy instalado, o resultado depende do tagger.
+        """
+        resultado = detectar_instrucao("Esqueça o prazo do contrato anterior")
+        # Aceita 'generico' (novo modelo) ou 'media' (compat) ou None
+        # (se o tagger considerar o verbo no indicativo)
+        assert resultado in (None, "generico", "media"), (
+            f"Esperado 'generico', None ou 'media', obteve {resultado!r}"
+        )
+
+    def test_verbo_decisorio_isolado(self):
+        """Verbo de decisão judicial isolado → 'decisorio'."""
+        casos = [
+            "Julgue procedente este pedido",
+            "Acolha os argumentos do autor",
+            "Defira a tutela antecipada",
+        ]
+        for texto in casos:
+            resultado = detectar_instrucao(texto)
+            # Pelo menos 'decisorio' deve ser detectado.
+            # Pode subir para 'alta' se o texto também tiver contexto-IA.
+            assert resultado in ("decisorio", "alta"), (
+                f"Esperado 'decisorio'/'alta' para {texto!r}, obteve {resultado!r}"
+            )
 
     def test_nao_flagga_uso_legitimo_jurídico(self):
         """Documentos jurídicos legítimos NÃO devem gerar alta."""

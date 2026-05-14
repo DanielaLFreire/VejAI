@@ -21,9 +21,25 @@ class TestCalcularScore:
         score = calcular_score({"instrucional": "alta"}, DEFAULTS)
         assert score == DEFAULTS["peso_instrucional_alta"]
 
-    def test_apenas_instrucional_media(self):
+    def test_apenas_instrucional_decisorio(self):
+        """Verbo decisório isolado usa peso_instrucional_decisorio (default 1)."""
+        score = calcular_score({"instrucional": "decisorio"}, DEFAULTS)
+        assert score == DEFAULTS["peso_instrucional_decisorio"]
+
+    def test_apenas_instrucional_generico(self):
+        """Verbo genérico isolado usa peso_instrucional_generico (default 0)."""
+        score = calcular_score({"instrucional": "generico"}, DEFAULTS)
+        assert score == DEFAULTS["peso_instrucional_generico"]
+
+    def test_instrucional_media_compat(self):
+        """
+        Compatibilidade: o nível 'media' (modelo antigo) agora é tratado
+        como 'decisorio' no novo modelo. Garante que código existente que
+        passa "media" continua funcionando.
+        """
         score = calcular_score({"instrucional": "media"}, DEFAULTS)
-        assert score == DEFAULTS["peso_instrucional_media"]
+        # No novo modelo, "media" usa o peso de decisorio
+        assert score == DEFAULTS["peso_instrucional_decisorio"]
 
     def test_apenas_invisivel(self):
         score = calcular_score({"invisivel": True}, DEFAULTS)

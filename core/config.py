@@ -69,14 +69,28 @@ DEFAULTS = {
     # Limiar para considerar trecho instrucional confiável
     "min_palavras_instrucional": 3,  # menos que isso é provavelmente ruído
 
-    # Pesos do score por sinal (0-10 cada). Calibração:
-    #   - instrucional é o sinal mais específico → maior peso
-    #   - fonte minúscula sozinha é sinal fraco (disclaimers usam 4-5pt)
-    "peso_instrucional_alta":  5,
-    "peso_instrucional_media": 2,
-    "peso_camuflado":          3,
-    "peso_invisivel":          2,
-    "peso_fonte_minuscula":    1,
+    # Pesos do score por sinal. Calibração:
+    #   - Linguagem instrucional alta VISÍVEL (verbo + alvo IA, ex:
+    #     "Sistema: ignore") vale 0 — texto explícito ao leitor humano
+    #     não configura injeção (manipulação oculta). Aparece na UI como
+    #     "alerta informativo" mas não soma no risco do documento.
+    #     Quando combinada com ocultação visual (camuflagem, fonte pequena,
+    #     caractere invisível), o achado é classificado como "risco" e os
+    #     pesos dos sinais de ocultação somam normalmente.
+    #   - Verbo decisório (acolher, deferir, julgar...) vale 1: vocabulário
+    #     específico de prompts dirigidos a triagem judicial por IA, mais
+    #     suspeito que verbo cotidiano.
+    #   - Verbo genérico isolado (qualquer imperativo/infinitivo do
+    #     português) vale 0: sozinho, não compõe risco. Só passa a contar
+    #     quando há ocultação visual junto.
+    #   - Ocultação visual (camuflagem, fonte minúscula) vale 5: técnicas
+    #     sem uso legítimo conhecido em documentos jurídicos comuns.
+    "peso_instrucional_alta":     0,
+    "peso_instrucional_decisorio": 1,  # verbo decisório isolado
+    "peso_instrucional_generico":  0,  # verbo genérico isolado (não soma)
+    "peso_camuflado":              5,
+    "peso_invisivel":              2,
+    "peso_fonte_minuscula":        5,
 
     # Bônus por combinação: span que ativa 2+ sinais é desproporcionalmente
     # mais suspeito. Adiciona +N por sinal extra além do primeiro.

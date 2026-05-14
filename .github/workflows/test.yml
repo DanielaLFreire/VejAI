@@ -1,0 +1,51 @@
+# Roda os testes automaticamente em cada push/PR.
+# Em ambiente Azure DevOps do TJSP, este YAML pode ser convertido para
+# pipeline Azure Pipelines mantendo a mesma estrutura de etapas.
+
+name: Testes
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Baixar modelo spaCy para português
+        # Detecção morfológica de verbos. Se este passo falhar, os testes
+        # marcados com @exige_spacy serão pulados (SKIP), mas a suíte
+        # continua passando — o fallback regex assume.
+        run: python -m spacy download pt_core_news_sm
+
+      - name: Validar sintaxe dos módulos
+        run: |
+          python -m py_compile app.py
+          python -m py_compile core/*.py
+          python -m py_compile paginas/*.py
+
+      - name: Rodar testes
+        env:
+          ENABLE_AUTH: "false"
+          APP_ENVIRONMENT: "TESTE"
+        run: pytest -v

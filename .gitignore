@@ -36,3 +36,4 @@ Thumbs.db
 # Arquivos de teste local
 *.pdf
 !exemplos/*.pdf
+mensagem.txt
