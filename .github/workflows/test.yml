@@ -32,6 +32,15 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
 
+      - name: Auditar vulnerabilidades nas dependências
+        # Verifica CVEs conhecidos nas dependências instaladas. Por ora
+        # não bloqueia o build (continue-on-error) para não travar em
+        # achados de terceiros; tornar obrigatório quando houver lockfile.
+        continue-on-error: true
+        run: |
+          pip install pip-audit
+          pip-audit
+
       - name: Baixar modelo spaCy para português
         # Detecção morfológica de verbos. Se este passo falhar, os testes
         # marcados com @exige_spacy serão pulados (SKIP), mas a suíte
