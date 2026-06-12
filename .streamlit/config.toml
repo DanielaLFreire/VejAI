@@ -20,13 +20,17 @@ font = "sans serif"
 gatherUsageStats = false
 
 [client]
-# Mostra erros detalhados em desenvolvimento. Em produção, considere
-# mudar para "stacktrace" ou "type" para não vazar detalhes técnicos.
-showErrorDetails = true
+# Em produção: "none" — não vaza detalhes técnicos (caminhos de arquivo,
+# versões de bibliotecas, stack traces) ao usuário final. A exceção
+# completa vai para o log do servidor; a tela mostra mensagem amigável.
+# Outras opções: "stacktrace", "type", "full".
+# (Se a versão do Streamlit for antiga e não aceitar a string, use: false)
+showErrorDetails = "none"
 
 [server]
 # Tamanho máximo de upload em MB. Padrão Streamlit é 200MB.
-# Documentos jurídicos extensos podem precisar mais.
-#maxUploadSize = 50
+# Recomendado limitar a 50MB em produção: um PDF de 200MB gera ~840MB de
+# pico de RAM (4,2×) e, em concorrência, leva a OOM. Descomente para aplicar.
+maxUploadSize = 50
 # Não faz cache automático no disco — preserva privacidade dos PDFs.
 enableStaticServing = false
