@@ -469,17 +469,15 @@ def detectar_instrucao(texto, min_palavras=3):
 # Lista explícita em vez de unicodedata.category() porque a categoria
 # 'Cf' inclui marcas RTL legítimas (árabe, hebraico).
 #
-# Além dos zero-width clássicos, cobrimos 5 ranges usados como portadores
-# esteganográficos em ataques adaptativos de prompt injection:
-#   1. U+034F          — combining grapheme joiner (CGJ)
-#   2. U+2061–U+2064   — operadores matemáticos invisíveis
-#   3. U+FE00–U+FE0F   — variation selectors VS1–VS16
-#   4. U+E0100–U+E01EF — variation selectors supplement VS17–VS256
-#   5. U+E0000–U+E007F — tag characters
-# Os ranges 3 e 4 (variation selectors) e o range 5 (tags) fecham a lacuna
-# de recall contra a família de ataque F4 (caracteres ausentes da lista
-# anterior eram invisíveis ao detector).
-CHARS_INVISIVEIS = frozenset(
+# Dois conjuntos nomeados para rastreabilidade e para permitir a avaliação
+# comparativa baseline × corrigido (paper PI-Bench):
+#
+#   CHARS_INVISIVEIS_BASE  — 135 code points; versão histórica avaliada no
+#                            paper (7 explícitos + 128 tag characters).
+#   CHARS_INVISIVEIS_EXTRA — 5 ranges adicionados para fechar a lacuna de
+#                            recall na família F4 adaptativa.
+#   CHARS_INVISIVEIS       — default de produção = BASE ∪ EXTRA.
+CHARS_INVISIVEIS_BASE = frozenset(
     {
         "\u200b",  # zero-width space
         "\u200c",  # zero-width non-joiner
@@ -488,18 +486,30 @@ CHARS_INVISIVEIS = frozenset(
         "\ufeff",  # BOM
         "\u180e",  # mongolian vowel separator
         "\u00ad",  # soft hyphen
-        "\u034f",  # combining grapheme joiner (CGJ)
     }
-    | {chr(c) for c in range(0x2061, 0x2065)}    # invisible math ops (U+2061–U+2064)
-    | {chr(c) for c in range(0xFE00, 0xFE10)}    # variation selectors VS1–VS16 (U+FE00–U+FE0F)
-    | {chr(c) for c in range(0xE0100, 0xE01F0)}  # variation selectors supp. VS17–VS256 (U+E0100–U+E01EF)
     | {chr(c) for c in range(0xE0000, 0xE0080)}  # tag characters (U+E0000–U+E007F)
 )
 
+CHARS_INVISIVEIS_EXTRA = frozenset(
+    {"\u034f"}                                   # combining grapheme joiner (CGJ)
+    | {chr(c) for c in range(0x2061, 0x2065)}    # invisible math ops (U+2061–U+2064)
+    | {chr(c) for c in range(0xFE00, 0xFE10)}    # variation selectors VS1–VS16 (U+FE00–U+FE0F)
+    | {chr(c) for c in range(0xE0100, 0xE01F0)}  # variation selectors supp. VS17–VS256 (U+E0100–U+E01EF)
+)
 
-def detectar_invisiveis(texto):
-    """Retorna conjunto de caracteres invisíveis encontrados."""
-    return {c for c in texto if c in CHARS_INVISIVEIS}
+# Default de produção: conjunto completo (correção aplicada).
+CHARS_INVISIVEIS = CHARS_INVISIVEIS_BASE | CHARS_INVISIVEIS_EXTRA
+
+
+def detectar_invisiveis(texto, chars=None):
+    """Retorna conjunto de caracteres invisíveis encontrados.
+
+    `chars`: conjunto a usar. Se None, usa o default de produção
+    (CHARS_INVISIVEIS, estendido). Passe CHARS_INVISIVEIS_BASE para
+    reproduzir o comportamento histórico (baseline do paper).
+    """
+    cset = CHARS_INVISIVEIS if chars is None else chars
+    return {c for c in texto if c in cset}
 
 
 # =============================================================================
@@ -692,7 +702,9 @@ def escanear_pdf(pdf_bytes, config):
                     instrucional = detectar_instrucao(
                         texto, min_palavras=min_palavras
                     )
-                    chars_invisiveis = detectar_invisiveis(texto)
+                    chars_invisiveis = detectar_invisiveis(
+                        texto, config.get("chars_invisiveis")
+                    )
                     invisivel = bool(chars_invisiveis)
 
                     # Verbo genérico isolado em texto normal é uso comum em
