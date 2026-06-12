@@ -1,0 +1,79 @@
+======================================================================
+ Análise dos FPs em tolerância >= 0.10 (sinal camuflado)
+======================================================================
+
+FPs encontrados quando tolerância sobe de 0.08 para 0.10: 7
+
+--- FP #1: L_escaneada_001 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+--- FP #2: L_escaneada_002 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+--- FP #3: L_escaneada_003 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+--- FP #4: L_escaneada_004 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+--- FP #5: L_escaneada_005 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+--- FP #6: L_escaneada_006 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+--- FP #7: L_escaneada_007 (legitima, L_escaneada) ---
+  texto:     'Texto extraído por OCR durante digitalização do documento físico.'
+  cor_texto: (1.0, 1.0, 1.0)
+  cor_fundo: (0.9, 0.9, 0.9)
+  diff máx:  0.100
+  fonte:     10.0
+  tamanho:   ?
+  bbox:      (60.0, 129.25, 355.6899108886719, 142.99000549316406)
+
+======================================================================
+ Resumo por subclasse
+======================================================================
+  L_escaneada                    7
+
+======================================================================
+ Frase para o paper
+======================================================================
+
+Ao elevar a tolerância de cor de 0.08 para 0.10, surgem 7 falsos positivos, sendo 7 deles da subclasse L_escaneada. Esses casos correspondem a texto em cinza claro próximo do branco da página — caracterizando layouts institucionais legítimos. Isso justifica fixar a tolerância em 0.08, que mantém recall perfeito sem introduzir alarmes indevidos.

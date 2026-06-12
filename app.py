@@ -16,6 +16,8 @@ distribuída em módulos:
 Para rodar: streamlit run app.py
 """
 
+import html
+
 import streamlit as st
 
 from core.config import (
@@ -124,7 +126,7 @@ with st.sidebar:
     primeiro_nome = nome_completo.split()[0] if nome_completo else "Visitante"
     st.markdown(
         f"<h4 style='text-align:center; margin-bottom:0;'>"
-        f"Bem-vindo, {primeiro_nome}!</h4>",
+        f"Bem-vindo, {html.escape(primeiro_nome)}!</h4>",
         unsafe_allow_html=True,
     )
     st.markdown(

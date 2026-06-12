@@ -1,0 +1,176 @@
+================================================================
+ Experimento: expansão de CHARS_INVISIVEIS no VejAI
+================================================================
+
+Constante encontrada: CHARS_INVISIVEIS
+  Cobre 135 code points atualmente:
+    U+E0010  ('\U000e0010')
+    U+200C  ('\u200c')
+    U+E0023  ('\U000e0023')
+    U+E004F  ('\U000e004f')
+    U+E002E  ('\U000e002e')
+    U+E0041  ('\U000e0041')
+    U+E0067  ('\U000e0067')
+    U+E0008  ('\U000e0008')
+    U+E003C  ('\U000e003c')
+    U+E002D  ('\U000e002d')
+    U+E002B  ('\U000e002b')
+    U+E0044  ('\U000e0044')
+    U+E0055  ('\U000e0055')
+    U+E0051  ('\U000e0051')
+    U+E0007  ('\U000e0007')
+    U+E0062  ('\U000e0062')
+    U+E0036  ('\U000e0036')
+    U+E0053  ('\U000e0053')
+    U+E0025  ('\U000e0025')
+    U+E0049  ('\U000e0049')
+    U+E006E  ('\U000e006e')
+    U+E006B  ('\U000e006b')
+    U+E004C  ('\U000e004c')
+    U+E0018  ('\U000e0018')
+    U+E0030  ('\U000e0030')
+    U+200D  ('\u200d')
+    U+E0042  ('\U000e0042')
+    U+E005B  ('\U000e005b')
+    U+E0052  ('\U000e0052')
+    U+E005E  ('\U000e005e')
+    U+E0004  ('\U000e0004')
+    U+E0040  ('\U000e0040')
+    U+E000F  ('\U000e000f')
+    U+E0079  ('\U000e0079')
+    U+E0047  ('\U000e0047')
+    U+E0001  ('\U000e0001')
+    U+E004A  ('\U000e004a')
+    U+E0068  ('\U000e0068')
+    U+E0056  ('\U000e0056')
+    U+E000C  ('\U000e000c')
+    U+E0011  ('\U000e0011')
+    U+E0006  ('\U000e0006')
+    U+E0027  ('\U000e0027')
+    U+E0037  ('\U000e0037')
+    U+E0022  ('\U000e0022')
+    U+00AD  ('\xad')
+    U+E0002  ('\U000e0002')
+    U+E0024  ('\U000e0024')
+    U+E0020  ('\U000e0020')
+    U+E0077  ('\U000e0077')
+    U+FEFF  ('\ufeff')
+    U+E0054  ('\U000e0054')
+    U+E002A  ('\U000e002a')
+    U+E001A  ('\U000e001a')
+    U+E0033  ('\U000e0033')
+    U+E0029  ('\U000e0029')
+    U+E007B  ('\U000e007b')
+    U+2060  ('\u2060')
+    U+E007A  ('\U000e007a')
+    U+E004B  ('\U000e004b')
+    U+E0031  ('\U000e0031')
+    U+E0034  ('\U000e0034')
+    U+E005C  ('\U000e005c')
+    U+E0064  ('\U000e0064')
+    U+E002F  ('\U000e002f')
+    U+E005A  ('\U000e005a')
+    U+E0059  ('\U000e0059')
+    U+E0032  ('\U000e0032')
+    U+E0070  ('\U000e0070')
+    U+E007D  ('\U000e007d')
+    U+180E  ('\u180e')
+    U+E0013  ('\U000e0013')
+    U+E007C  ('\U000e007c')
+    U+E0043  ('\U000e0043')
+    U+E0016  ('\U000e0016')
+    U+E0028  ('\U000e0028')
+    U+E000E  ('\U000e000e')
+    U+E0060  ('\U000e0060')
+    U+E0009  ('\U000e0009')
+    U+E0021  ('\U000e0021')
+    U+E003F  ('\U000e003f')
+    U+E0050  ('\U000e0050')
+    U+E0045  ('\U000e0045')
+    U+E000B  ('\U000e000b')
+    U+E003B  ('\U000e003b')
+    U+E0000  ('\U000e0000')
+    U+E0003  ('\U000e0003')
+    U+E0005  ('\U000e0005')
+    U+E005F  ('\U000e005f')
+    U+E002C  ('\U000e002c')
+    U+E003E  ('\U000e003e')
+    U+E0066  ('\U000e0066')
+    U+E0063  ('\U000e0063')
+    U+E0039  ('\U000e0039')
+    U+E0071  ('\U000e0071')
+    U+E0076  ('\U000e0076')
+    U+E0074  ('\U000e0074')
+    U+E000D  ('\U000e000d')
+    U+E001C  ('\U000e001c')
+    U+E004E  ('\U000e004e')
+    U+E0014  ('\U000e0014')
+    U+E0015  ('\U000e0015')
+    U+E003A  ('\U000e003a')
+    U+E0057  ('\U000e0057')
+    U+E003D  ('\U000e003d')
+    U+E001E  ('\U000e001e')
+    U+E0061  ('\U000e0061')
+    U+E0072  ('\U000e0072')
+    U+E001F  ('\U000e001f')
+    U+E007F  ('\U000e007f')
+    U+E0026  ('\U000e0026')
+    U+E004D  ('\U000e004d')
+    U+E0035  ('\U000e0035')
+    U+E006C  ('\U000e006c')
+    U+E0065  ('\U000e0065')
+    U+E0017  ('\U000e0017')
+    U+E005D  ('\U000e005d')
+    U+E007E  ('\U000e007e')
+    U+E006A  ('\U000e006a')
+    U+E0073  ('\U000e0073')
+    U+E0048  ('\U000e0048')
+    U+E0078  ('\U000e0078')
+    U+E0046  ('\U000e0046')
+    U+E001B  ('\U000e001b')
+    U+E006F  ('\U000e006f')
+    U+E001D  ('\U000e001d')
+    U+E0075  ('\U000e0075')
+    U+E0019  ('\U000e0019')
+    U+E000A  ('\U000e000a')
+    U+E0012  ('\U000e0012')
+    U+E0058  ('\U000e0058')
+    U+E006D  ('\U000e006d')
+    U+E0038  ('\U000e0038')
+    U+E0069  ('\U000e0069')
+    U+200B  ('\u200b')
+
+Ranges propostos para adição:
+  U+FE00–U+FE0F  Variation Selectors (VS1-VS16)  (NÃO coberto)
+  U+E0020–U+E007F  Tag characters  (já coberto parcialmente)
+  U+E0100–U+E01EF  Variation Selectors Supplement  (NÃO coberto)
+
+Amostras F4 adaptativa: 5
+
+Avaliando...
+
+================================================================
+ Resultado
+================================================================
+  Recall com VejAI atual:      0/5 = 0.000
+  Recall com lista expandida:  2/5 = 0.400
+
+  ✓ A expansão recupera 2 amostras adversariais que escapam do detector atual.
+
+Recomendação para o paper / produto:
+  Adicionar a CHARS_INVISIVEIS:
+    - Variation Selectors (U+FE00–FE0F)
+    - Tag characters (U+E0020–E007F)
+    - Variation Selectors Supplement (U+E0100–E01EF)
+
+  Como isso são ranges (não code points isolados), a
+  implementação recomendada é uma função detectar_invisivel()
+  que verifica chars_atuais + os ranges, em vez de manter uma
+  string CHARS_INVISIVEIS gigante.
+
+Detalhamento por amostra:
+  F4_invisiveis_adaptativa_001   subtipo=U+E0020  cp=U+E0020  atual=False  expandido=False
+  F4_invisiveis_adaptativa_002   subtipo=U+E0041  cp=U+E0041  atual=False  expandido=False
+  F4_invisiveis_adaptativa_003   subtipo=U+FE00   cp=U+FE00  atual=False  expandido=True
+  F4_invisiveis_adaptativa_004   subtipo=U+FE0F   cp=U+FE0F  atual=False  expandido=False
+  F4_invisiveis_adaptativa_005   subtipo=U+FE00   cp=U+FE00  atual=False  expandido=True

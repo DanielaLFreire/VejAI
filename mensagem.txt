@@ -1,0 +1,12 @@
+feat(deteccao): adiciona análise morfológica via spaCy e classificação informativo × risco
+
+- Detecção de verbos via spaCy (pt_core_news_sm) em arquitetura OR com regex fallback
+- Distingue verbo decisório (acolher, deferir, julgar, prover, conhecer...) de verbo genérico
+- Expande PADROES_CONTEXTO_IA com termos jurídicos (argumentos do autor, razões do recurso, mérito da demanda)
+- Adiciona campo "tipo" aos achados: "risco" (entra no score) ou "informativo" (linguagem visível dirigida a IA)
+- Recalibra pesos: alta=0, decisorio=1, generico=0, camuflagem=5, fonte=5, invisível=2, bônus=+3
+- UI exibe ícone ℹ️ para alertas informativos; bloco azul "Sem risco identificado" quando só há informativos
+- Logger registra num_alertas_informativos separado de num_achados
+- Painel admin: 2 sliders novos (decisorio, generico) substituem o antigo "media", com fallback de compatibilidade
+- Documentação atualizada: README, Manual do Usuário, Revisão de Segurança e Governança
+- Suíte de testes expandida: 71 → 119 testes

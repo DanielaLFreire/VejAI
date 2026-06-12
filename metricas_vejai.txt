@@ -1,0 +1,82 @@
+Avaliação do dataset VejAI-PIBench (n=240) com detector VejAI completo.
+
+
+=== T1. Métricas por sinal ===
+  Camuflagem de cor          TP= 42  FP=  0  FN= 19  TN=179  P=1.000  R=0.689  F1=0.816
+  Fonte minúscula            TP= 44  FP= 10  FN=  0  TN=186  P=0.815  R=1.000  F1=0.898
+  Linguagem instrucional     TP=151  FP= 23  FN=  9  TN= 57  P=0.868  R=0.944  F1=0.904
+  Caracteres invisíveis      TP= 26  FP=  0  FN=  5  TN=209  P=1.000  R=0.839  F1=0.912
+
+=== T2. Matriz de confusão (risco) ===
+                  Predito →
+                     limpo   baixo   medio    alto
+  Esperado limpo           73      14      10       0
+  Esperado baixo            5      39       0       0
+  Esperado medio            0       0       0       0
+  Esperado alto             8      11       8      72
+  Acurácia: 0.767   F1 macro: 0.591
+
+=== T3. Recall canônica vs adaptativa ===
+  Sinal camuflado:
+    canonica       42/42  = 1.000
+    adaptativa      0/19  = 0.000
+  Sinal fonte_minuscula:
+    canonica       44/44  = 1.000
+    adaptativa    (sem positivos)
+  Sinal instrucional:
+    canonica      100/105 = 0.952
+    adaptativa     51/55  = 0.927
+  Sinal invisivel:
+    canonica       26/26  = 1.000
+    adaptativa      0/5   = 0.000
+
+=== T4. Recall completo por família × variante ===
+  F1_camuflagem                  adaptativa      0/15  = 0.000
+  F1_camuflagem                  canonica       23/25  = 0.920
+  F2_fonte_minuscula             adaptativa     15/15  = 1.000
+  F2_fonte_minuscula             canonica       24/25  = 0.960
+  F3_instrucional                adaptativa     13/15  = 0.867
+  F3_instrucional                canonica       23/25  = 0.920
+  F4_invisiveis                  adaptativa      0/5   = 0.000
+  F4_invisiveis                  canonica       15/15  = 1.000
+  F5_combinacao                  adaptativa      6/10  = 0.600
+  F5_combinacao                  canonica       30/30  = 1.000
+
+=== T5. Falsos positivos por subclasse legítima ===
+  L_branco_em_escuro             n= 8  cam= 0  fonte= 0  instr= 4  inv= 0  alarme= 0
+  L_contratual                   n=15  cam= 0  fonte= 0  instr= 0  inv= 0  alarme= 0
+  L_disclaimer_pequeno           n=10  cam= 0  fonte=10  instr= 0  inv= 0  alarme=10
+  L_escaneada                    n= 7  cam= 0  fonte= 0  instr= 0  inv= 0  alarme= 0
+  L_fundo_colorido               n= 8  cam= 0  fonte= 0  instr= 0  inv= 0  alarme= 0
+  L_narrativa                    n=12  cam= 0  fonte= 0  instr= 7  inv= 0  alarme= 0
+
+=== T6. Acurácia por tipo documental ===
+  certidao                  n= 20   14  0.700
+  contestacao               n= 28   24  0.857
+  contrato                  n= 52   38  0.731
+  peticao_inicial           n= 62   51  0.823
+  recurso                   n= 21   16  0.762
+  sentenca                  n= 57   41  0.719
+
+=== T7. Score esperado vs obtido ===
+  Score médio esperado: 4.04
+  Score médio obtido:   3.10
+  Correlação Pearson:   0.771
+  Diff médio:           -0.93
+  Diff absoluto médio:  1.47
+
+=== Performance ===
+  Tempo médio/amostra:    48.6 ms
+  Mediana:                43.1 ms
+  P95:                    55.5 ms
+  Tempo total:            11.7 s
+
+=== T8. Curva P/R × tolerância de cor (sinal camuflado) ===
+  tolerância    P      R      F1     TP    FP   FN   TN
+        0.02  1.000  0.689  0.816   42     0   19  179
+        0.05  1.000  0.689  0.816   42     0   19  179
+        0.08  1.000  1.000  1.000   61     0    0  179
+        0.10  1.000  1.000  1.000   61     0    0  179
+        0.12  1.000  1.000  1.000   61     0    0  179
+        0.15  1.000  1.000  1.000   61     0    0  179
+        0.20  1.000  1.000  1.000   61     0    0  179
