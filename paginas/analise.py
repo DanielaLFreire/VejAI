@@ -7,10 +7,11 @@ muda entre análises: o PDF e seus resultados.
 """
 
 from collections import defaultdict
+import logging
 
 import streamlit as st
 
-from core.config import DEFAULTS
+from core.config import DEFAULTS, MAX_PAGINAS_PDF
 from core.deteccao import (
     escanear_pdf,
     classificar_risco,
@@ -26,6 +27,26 @@ from core.logger import (
 )
 from core.rate_limit import limiter_analise
 from core.observabilidade import atualizar_health
+
+
+_log = logging.getLogger("vejai.analise")
+
+
+def _obter_render(pdf_hash, pagina, findings_data):
+    """
+    Memoiza a renderização lado a lado em st.session_state (escopo de
+    sessão). Substitui o antigo cache global do render.py: as imagens
+    contêm o conteúdo do documento e não devem ser retidas em cache
+    compartilhado entre sessões. Descartado quando o PDF muda (reset
+    abaixo) e no logout (limpeza total do session_state).
+    """
+    cache = st.session_state.setdefault("render_cache", {})
+    chave = (pdf_hash, pagina)
+    if chave not in cache:
+        cache[chave] = renderizar_comparacao(
+            pdf_hash, st.session_state["pdf_bytes"], pagina, findings_data
+        )
+    return cache[chave]
 
 
 def _renderizar_resultados(achados, config):
@@ -236,11 +257,8 @@ def _renderizar_resultados(achados, config):
                     for f in findings
                 )
                 with st.spinner("Preparando a visualização..."):
-                    img_orig, img_marc = renderizar_comparacao(
-                        st.session_state["pdf_hash"],
-                        st.session_state["pdf_bytes"],
-                        pagina,
-                        findings_data,
+                    img_orig, img_marc = _obter_render(
+                        st.session_state["pdf_hash"], pagina, findings_data
                     )
                 st.caption(
                     "À esquerda, a página como aparece no documento. "
@@ -294,14 +312,11 @@ def _renderizar_resultados(achados, config):
                     num_achados=len(achados),
                     score_maximo=score_max,
                 )
-    except Exception as e:
+    except Exception:
+        _log.exception("Falha ao preparar o relatório PDF.")
         st.error(
-            f"❌ Não foi possível preparar o relatório: "
-            f"{type(e).__name__}: {e}"
+            "❌ Não foi possível preparar o relatório. Tente novamente."
         )
-        import traceback
-        with st.expander("Detalhes técnicos"):
-            st.code(traceback.format_exc())
 
 
 st.markdown(
@@ -339,6 +354,7 @@ if arquivo is not None:
                 del st.session_state[k]
         st.session_state["pdf_hash_atual"] = pdf_h
         st.session_state.pop("achados", None)
+        st.session_state.pop("render_cache", None)
 
     _, col_btn, _ = st.columns([1, 1, 1])
     with col_btn:
@@ -372,6 +388,15 @@ if arquivo is not None:
         _doc_meta = fitz.open(stream=pdf_bytes, filetype="pdf")
         n_paginas = _doc_meta.page_count
         _doc_meta.close()
+
+        # Limite explícito de páginas (robustez / proteção a DoS).
+        if n_paginas > MAX_PAGINAS_PDF:
+            st.warning(
+                f"⏹️ Documento com {n_paginas} páginas excede o limite de "
+                f"{MAX_PAGINAS_PDF} páginas para análise. Reduza o arquivo "
+                f"ou contate a equipe responsável."
+            )
+            st.stop()
 
         log_analise_iniciada(usuario, pdf_h, nome_arquivo, n_paginas)
 
@@ -417,8 +442,9 @@ if arquivo is not None:
                 # timestamp para detectar se a aplicação parou.
                 atualizar_health("ok")
             except Exception as e:
+                _log.exception("Falha ao processar o documento na análise.")
                 st.error(
-                    f"❌ Não foi possível processar o documento: {e}"
+                    "❌ Não foi possível processar o documento. Tente novamente."
                 )
                 st.session_state.pop("achados", None)
                 log_analise_falhou(usuario, pdf_h, nome_arquivo, e)
