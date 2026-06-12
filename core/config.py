@@ -40,6 +40,15 @@ def _str_env(nome, default=""):
     return os.environ.get(nome, default).strip().strip('"').strip("'")
 
 
+def _int_env(nome, default):
+    """Lê env var como inteiro; retorna default se ausente/inválido."""
+    raw = _str_env(nome, "")
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return default
+
+
 def _emails_env(nome):
     """
     Lê env var como conjunto de emails normalizados (lowercase, sem
@@ -58,13 +67,17 @@ APP_ENVIRONMENT = _str_env("APP_ENVIRONMENT", "DESENVOLVIMENTO").upper()
 APP_VERSION = _str_env("APP_VERSION", "1.0")
 USUARIOS_ADM = _emails_env("USUARIOS_ADM")
 
+# Limite explícito de páginas por PDF (item de robustez/DoS). Acima disso,
+# a análise é recusada antes do scan. Ajustável por .env.
+MAX_PAGINAS_PDF = _int_env("MAX_PAGINAS_PDF", 1500)
+
 
 # ============= Parâmetros padrão de detecção =============
 # Sobrescritíveis pelo painel de administrador na sessão.
 DEFAULTS = {
     # Limiares de detecção de ocultação
     "tamanho_min_fonte": 6.0,      # pt — fontes menores são suspeitas
-    "tolerancia_cor": 0.05,        # 0-1 — diferença máxima por canal RGB
+    "tolerancia_cor": 0.08,        # 0-1 — diferença máxima por canal RGB
 
     # Limiar para considerar trecho instrucional confiável
     "min_palavras_instrucional": 3,  # menos que isso é provavelmente ruído

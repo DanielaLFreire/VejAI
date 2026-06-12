@@ -6,16 +6,21 @@ camuflado revelado em vermelho na posição exata do span_bbox.
 """
 
 import fitz
-import streamlit as st
 
 
-@st.cache_data(show_spinner=False)
 def renderizar_comparacao(pdf_hash, _pdf_bytes, pagina_num, findings_data):
     """
     Renderiza página em duas versões: (original, marcada).
 
-    `pdf_hash` é o hash dos bytes (chave de cache);
-    `_pdf_bytes` tem underscore para o Streamlit não tentar hashear.
+    IMPORTANTE (privacidade/LGPD): esta função NÃO é mais cacheada
+    globalmente. As imagens renderizadas contêm o conteúdo do documento;
+    mantê-las em cache global compartilhado entre sessões é inadequado para
+    documentos sensíveis (poderiam ser retidas fora da sessão, sem ttl). O
+    chamador (paginas/analise.py) deve memoizar o resultado em
+    st.session_state, escopado à sessão do usuário e descartado ao final.
+
+    `pdf_hash` é mantido na assinatura por compatibilidade (era a antiga
+    chave de cache); `_pdf_bytes` continua com underscore por convenção.
     `findings_data`: tupla de (line_bbox, span_bbox, texto, fonte) — um
     item por achado da página.
 

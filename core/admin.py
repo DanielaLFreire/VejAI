@@ -15,13 +15,16 @@ def eh_admin():
     """
     Retorna True se o usuário autenticado consta em USUARIOS_ADM.
 
-    Suporta 'visitante' como alias do email 'visitante@local' usado em
-    desenvolvimento.
+    Em desenvolvimento, o visitante tem e-mail 'visitante@local' — para
+    habilitar o painel admin localmente, inclua 'visitante@local' (o
+    e-mail, não o nome) em USUARIOS_ADM.
     """
     usuario = st.session_state.get("usuario") or {}
     email = (usuario.get("email") or "").lower()
-    nome = (usuario.get("name") or "").lower()
-    return email in USUARIOS_ADM or nome in USUARIOS_ADM
+    # Autorização apenas por identificador verificado (e-mail). O nome de
+    # exibição vem do provedor e pode ser alterado, então NÃO concede
+    # privilégio (evita colisão/escalonamento por nome).
+    return email in USUARIOS_ADM
 
 
 def renderizar_painel_admin(config):

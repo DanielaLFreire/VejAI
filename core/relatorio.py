@@ -111,7 +111,7 @@ def gerar_relatorio_pdf(
     Parâmetros:
         achados: lista de findings retornada por escanear_pdf()
         config: dict de configuração usada na análise
-        pdf_hash: hash MD5 do PDF analisado (rastreabilidade)
+        pdf_hash: hash SHA-256 do PDF analisado (rastreabilidade)
         nome_arquivo: nome original do PDF analisado
         num_paginas_pdf: número total de páginas do PDF analisado
         usuario_nome, usuario_email: identificação de quem analisou

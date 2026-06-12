@@ -468,6 +468,17 @@ def detectar_instrucao(texto, min_palavras=3):
 # Caracteres invisíveis usados em ataques.
 # Lista explícita em vez de unicodedata.category() porque a categoria
 # 'Cf' inclui marcas RTL legítimas (árabe, hebraico).
+#
+# Além dos zero-width clássicos, cobrimos 5 ranges usados como portadores
+# esteganográficos em ataques adaptativos de prompt injection:
+#   1. U+034F          — combining grapheme joiner (CGJ)
+#   2. U+2061–U+2064   — operadores matemáticos invisíveis
+#   3. U+FE00–U+FE0F   — variation selectors VS1–VS16
+#   4. U+E0100–U+E01EF — variation selectors supplement VS17–VS256
+#   5. U+E0000–U+E007F — tag characters
+# Os ranges 3 e 4 (variation selectors) e o range 5 (tags) fecham a lacuna
+# de recall contra a família de ataque F4 (caracteres ausentes da lista
+# anterior eram invisíveis ao detector).
 CHARS_INVISIVEIS = frozenset(
     {
         "\u200b",  # zero-width space
@@ -477,8 +488,12 @@ CHARS_INVISIVEIS = frozenset(
         "\ufeff",  # BOM
         "\u180e",  # mongolian vowel separator
         "\u00ad",  # soft hyphen
+        "\u034f",  # combining grapheme joiner (CGJ)
     }
-    | {chr(c) for c in range(0xE0000, 0xE0080)}  # tag characters
+    | {chr(c) for c in range(0x2061, 0x2065)}    # invisible math ops (U+2061–U+2064)
+    | {chr(c) for c in range(0xFE00, 0xFE10)}    # variation selectors VS1–VS16 (U+FE00–U+FE0F)
+    | {chr(c) for c in range(0xE0100, 0xE01F0)}  # variation selectors supp. VS17–VS256 (U+E0100–U+E01EF)
+    | {chr(c) for c in range(0xE0000, 0xE0080)}  # tag characters (U+E0000–U+E007F)
 )
 
 
@@ -571,11 +586,14 @@ def classificar_risco(score, pesos):
 
 
 # =============================================================================
-# Hash para cache
+# Hash do documento (rastreabilidade / auditoria)
 # =============================================================================
 
 def hash_pdf(pdf_bytes):
-    return hashlib.md5(pdf_bytes).hexdigest()
+    # SHA-256: o hash compõe a trilha de auditoria, ligando o relatório ao
+    # documento exato. MD5 é vulnerável a colisão (dois arquivos diferentes
+    # com o mesmo hash) e foi substituído por SHA-256.
+    return hashlib.sha256(pdf_bytes).hexdigest()
 
 
 # =============================================================================
