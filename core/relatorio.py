@@ -260,8 +260,11 @@ def gerar_relatorio_pdf(
         )
         y += 100
 
-        # Métricas em três colunas (contam apenas achados de risco)
-        paginas_afetadas = {a["pagina"] for a in achados_risco}
+        # Métricas em três colunas (contam apenas achados de risco).
+        # Achados estruturais não têm página (origem != None) — ficam fora
+        # da contagem de páginas.
+        paginas_afetadas = {a["pagina"] for a in achados_risco
+                            if a.get("origem") is None}
         col_w = (A4_W - 2 * MARGEM_LATERAL - 20) / 3
         for i, (titulo, valor) in enumerate([
             ("Trechos suspeitos", str(len(achados_risco))),
@@ -314,11 +317,13 @@ def gerar_relatorio_pdf(
     # PÁGINAS DE DETALHAMENTO
     # =========================================================================
     if achados:
-        # Agrupa por página do PDF analisado
+        # Agrupa por página do PDF analisado — só achados de CORPO.
+        # Estruturais (origem != None) não têm página e vão numa seção própria.
         from collections import defaultdict
         por_pagina = defaultdict(list)
         for a in achados:
-            por_pagina[a["pagina"]].append(a)
+            if a.get("origem") is None:
+                por_pagina[a["pagina"]].append(a)
 
         # Ordena por risco decrescente (mesma lógica da UI)
         paginas_ordenadas = sorted(
@@ -383,10 +388,15 @@ def gerar_relatorio_pdf(
                     fitz.Rect(MARGEM_LATERAL, y, A4_W - MARGEM_LATERAL, y + 22),
                     color=CINZA_FUNDO, fill=CINZA_FUNDO,
                 )
+                # Guarda defensiva: achados estruturais não têm fonte
+                # (não deveriam chegar aqui, mas nunca formatar None).
+                fonte_str = (
+                    f"   ·   fonte {f['fonte']:.2f}pt"
+                    if f.get("fonte") is not None else ""
+                )
                 page.insert_text(
                     (MARGEM_LATERAL + 8, y + 15),
-                    f"Trecho #{idx}   ·   pontuação {f['score']}   ·   "
-                    f"fonte {f['fonte']:.2f}pt",
+                    f"Trecho #{idx}   ·   pontuação {f['score']}{fonte_str}",
                     fontsize=9, color=(0.1, 0.1, 0.1), fontname="hebo",
                 )
                 # Bolinha colorida de risco
@@ -443,6 +453,92 @@ def gerar_relatorio_pdf(
                     )
                     y_t += 11
                 y += altura_caixa + 18
+
+    # =========================================================================
+    # SEÇÃO DE ESTRUTURA INTERNA (achados sem página: metadados, anotações,
+    # formulários, anexos). Renderizada por `origem`, sem fonte/bbox.
+    # =========================================================================
+    achados_estrutura = [a for a in achados if a.get("origem") is not None]
+    if achados_estrutura:
+        page = doc.new_page(width=A4_W, height=A4_H)
+        _desenhar_cabecalho(page)
+        y = 90
+        page.insert_text(
+            (MARGEM_LATERAL, y),
+            "Estrutura interna do documento",
+            fontsize=14, color=(0, 0, 0), fontname="hebo",
+        )
+        y += 18
+        for linha in _quebrar_texto(
+            "Texto encontrado fora do corpo (metadados, anotações, "
+            "formulários ou anexos) — não é exibido ao leitor que abre o "
+            "documento, mas é lido por sistemas de IA que o processam.",
+            largura_max_chars=95,
+        ):
+            page.insert_text((MARGEM_LATERAL, y), linha,
+                             fontsize=9, color=CINZA_TEXTO)
+            y += 12
+        y += 12
+
+        for idx, f in enumerate(achados_estrutura, 1):
+            if y > A4_H - 170:
+                _desenhar_rodape(page, doc.page_count, doc.page_count, gerado_em)
+                page = doc.new_page(width=A4_W, height=A4_H)
+                _desenhar_cabecalho(page)
+                y = 90
+
+            _, _, cor_f = classificar_risco(f["score"], config)
+            cor_f_rgb = (
+                int(cor_f[1:3], 16) / 255,
+                int(cor_f[3:5], 16) / 255,
+                int(cor_f[5:7], 16) / 255,
+            )
+
+            page.draw_rect(
+                fitz.Rect(MARGEM_LATERAL, y, A4_W - MARGEM_LATERAL, y + 22),
+                color=CINZA_FUNDO, fill=CINZA_FUNDO,
+            )
+            page.insert_text(
+                (MARGEM_LATERAL + 8, y + 15),
+                f"Origem: {f.get('origem', '?')}   ·   pontuação {f['score']}",
+                fontsize=9, color=(0.1, 0.1, 0.1), fontname="hebo",
+            )
+            page.draw_circle(
+                fitz.Point(A4_W - MARGEM_LATERAL - 12, y + 11),
+                4, color=cor_f_rgb, fill=cor_f_rgb,
+            )
+            y += 30
+
+            page.insert_text((MARGEM_LATERAL, y), "Motivos:",
+                             fontsize=8, color=CINZA_TEXTO, fontname="hebo")
+            y += 12
+            for motivo in f.get("motivos", []):
+                page.insert_text((MARGEM_LATERAL + 10, y), f"• {motivo}",
+                                 fontsize=8, color=(0.1, 0.1, 0.1))
+                y += 11
+            y += 5
+
+            page.insert_text((MARGEM_LATERAL, y), "Conteúdo identificado:",
+                             fontsize=8, color=CINZA_TEXTO, fontname="hebo")
+            y += 12
+            texto_lim = _texto_seguro(f["texto"])
+            linhas_texto = _quebrar_texto(texto_lim, largura_max_chars=90)
+            altura_caixa = 8 + len(linhas_texto) * 11 + 8
+            page.draw_rect(
+                fitz.Rect(MARGEM_LATERAL, y, A4_W - MARGEM_LATERAL, y + altura_caixa),
+                color=(0.98, 0.98, 0.99), fill=(0.98, 0.98, 0.99),
+            )
+            page.draw_line(
+                fitz.Point(MARGEM_LATERAL, y),
+                fitz.Point(MARGEM_LATERAL, y + altura_caixa),
+                color=cor_f_rgb, width=2,
+            )
+            y_t = y + 12
+            for linha in linhas_texto:
+                page.insert_text((MARGEM_LATERAL + 10, y_t), linha,
+                                 fontsize=8, color=(0.1, 0.1, 0.1))
+                y_t += 11
+            y += altura_caixa + 18
 
     # =========================================================================
     # Adiciona rodapé/paginação em todas as páginas
