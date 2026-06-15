@@ -71,6 +71,11 @@ USUARIOS_ADM = _emails_env("USUARIOS_ADM")
 # a análise é recusada antes do scan. Ajustável por .env.
 MAX_PAGINAS_PDF = _int_env("MAX_PAGINAS_PDF", 1500)
 
+# Retenção de logs em dias (achado 1.10 — STI 4). Arquivos
+# vejai-AAAA-MM-DD.jsonl mais antigos que isso são removidos no boot do app
+# (ver core.logger.expurgar_logs_antigos). 0 = retenção infinita.
+DIAS_RETENCAO_LOGS = _int_env("DIAS_RETENCAO_LOGS", 90)
+
 
 # ============= Parâmetros padrão de detecção =============
 # Sobrescritíveis pelo painel de administrador na sessão.
