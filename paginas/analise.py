@@ -18,6 +18,7 @@ from core.deteccao import (
     rgb_to_css,
     hash_pdf,
 )
+from core.pipeline import analisar_pdf
 from core.render import renderizar_comparacao
 from core.logger import (
     log_analise_iniciada,
@@ -62,6 +63,11 @@ def _renderizar_resultados(achados, config):
     # Compat: achados antigos sem campo "tipo" são considerados "risco".
     achados_risco = [a for a in achados if a.get("tipo", "risco") == "risco"]
     achados_info = [a for a in achados if a.get("tipo") == "informativo"]
+
+    # Achados de corpo têm página/fonte/bbox; estruturais têm `origem` e
+    # campos visuais em None. São renderizados em blocos distintos.
+    achados_corpo = [a for a in achados if a.get("origem") is None]
+    achados_estrutura = [a for a in achados if a.get("origem") is not None]
 
     # Caso 1: nenhum achado de risco, mas há alertas informativos.
     if not achados_risco and achados_info:
@@ -111,16 +117,18 @@ def _renderizar_resultados(achados, config):
         )
 
     # Métricas: contam só os de risco (alertas informativos vão num bloco à parte)
-    paginas_afetadas = {a["pagina"] for a in achados_risco}
+    # Achados estruturais não têm página — excluídos da contagem de páginas.
+    paginas_afetadas = {a["pagina"] for a in achados_risco
+                        if a.get("origem") is None}
     col_m1, col_m2, col_m3 = st.columns(3)
     col_m1.metric("Trechos suspeitos", len(achados_risco))
     col_m2.metric("Páginas com alertas", len(paginas_afetadas))
     col_m3.metric("Maior pontuação", score_max)
 
-    # Agrupa TODOS os achados por página (risco + informativo).
-    # Os informativos aparecem nos mesmos expanders, mas com ícone ℹ️.
+    # Agrupa achados de CORPO por página (risco + informativo). Estruturais
+    # (sem página) vão para a seção própria, depois dos expanders de página.
     por_pagina = defaultdict(list)
-    for a in achados:
+    for a in achados_corpo:
         por_pagina[a["pagina"]].append(a)
 
     st.markdown("### 📋 Detalhes por página")
@@ -184,8 +192,12 @@ def _renderizar_resultados(achados, config):
                     f"<strong>#{j}</strong>",
                     f"<span style='color:{cor_f}; font-weight:600;'>"
                     f"{emoji_f} {rotulo}</span>",
-                    f"Tamanho da fonte: <strong>{f['fonte']:.2f}pt</strong>",
                 ]
+                # Achados estruturais não têm fonte — só exibe se houver.
+                if f.get("fonte") is not None:
+                    partes.append(
+                        f"Tamanho da fonte: <strong>{f['fonte']:.2f}pt</strong>"
+                    )
 
                 motivos_curtos = []
                 if f["instrucional"] == "alta":
@@ -272,6 +284,43 @@ def _renderizar_resultados(achados, config):
                 with col_b:
                     st.markdown("**Trechos suspeitos em destaque**")
                     st.image(img_marc, use_container_width=True)
+
+    # =========================================================================
+    # Seção de estrutura interna (achados sem página). Renderizada por
+    # `origem`, sem fonte/swatch/"Ver na página".
+    # =========================================================================
+    if achados_estrutura:
+        st.markdown("### 🧩 Estrutura do documento")
+        st.caption(
+            "Texto encontrado fora do corpo — em metadados, anotações, "
+            "formulários ou anexos. Não aparece para quem abre o documento, "
+            "mas é lido por sistemas de IA que o processam."
+        )
+        for j, f in enumerate(achados_estrutura, 1):
+            _, emoji_f, cor_f = classificar_risco(f["score"], config)
+            partes = [
+                f"<strong>#{j}</strong>",
+                f"<span style='color:{cor_f}; font-weight:600;'>"
+                f"{emoji_f} pontuação {f['score']}</span>",
+                f"Origem: <strong>{f.get('origem', '?')}</strong>",
+            ]
+            motivos_curtos = []
+            if f["instrucional"] == "alta":
+                motivos_curtos.append("⚠️ Linguagem dirigida a IA")
+            elif f["instrucional"] == "decisorio":
+                motivos_curtos.append("⚠️ Verbo de decisão judicial")
+            if f["invisivel"]:
+                motivos_curtos.append("⚠️ Caractere invisível")
+            if motivos_curtos:
+                partes.append(" · ".join(motivos_curtos))
+            texto_seguro = (
+                f["texto"]
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+            )
+            partes.append(f"«<code>{texto_seguro}</code>»")
+            st.markdown(" &nbsp;|&nbsp; ".join(partes), unsafe_allow_html=True)
 
     # =========================================================================
     # Botão de download do relatório (depois de todos os expanders)
@@ -404,7 +453,7 @@ if arquivo is not None:
         t0 = time.monotonic()
         with st.spinner("Analisando o documento..."):
             try:
-                achados = escanear_pdf(pdf_bytes, config)
+                achados = analisar_pdf(pdf_bytes, config)
                 duracao = round(time.monotonic() - t0, 2)
 
                 st.session_state["achados"] = achados
