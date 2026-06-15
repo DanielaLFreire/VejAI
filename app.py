@@ -78,6 +78,22 @@ st.markdown(
 
 
 # =============================================================================
+# Manutenção de boot: expurgo de logs antigos (achado 1.10)
+# =============================================================================
+# Roda UMA vez por processo (st.cache_resource memoiza o resultado), no
+# arranque do app, antes mesmo da tela de login. Remove os arquivos de log
+# diários além do período de retenção (DIAS_RETENCAO_LOGS no .env).
+@st.cache_resource
+def _expurgo_inicial_logs():
+    from core.logger import expurgar_logs_antigos
+    expurgar_logs_antigos()
+    return True
+
+
+_expurgo_inicial_logs()
+
+
+# =============================================================================
 # Autenticação
 # =============================================================================
 # Quando ENABLE_AUTH=true e o usuário não está logado, autenticar_usuario()
