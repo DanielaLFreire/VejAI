@@ -281,7 +281,15 @@ def main():
             resultados_b1.append(False)
 
         t0 = time.monotonic()
-        r2 = detector_b2_simples(pdf_path)
+        # B2 herda tolerância e tamanho de fonte do DEFAULTS — mesma config
+        # do B3. Sem isso, o B2 ficaria preso no default 0.05 da assinatura
+        # enquanto o B3 roda em 0.08, e a comparação misturaria diferença de
+        # arquitetura com diferença de calibragem (comparação injusta).
+        r2 = detector_b2_simples(
+            pdf_path,
+            tamanho_min=DEFAULTS["tamanho_min_fonte"],
+            tolerancia_cor=DEFAULTS["tolerancia_cor"],
+        )
         tempos["B2"].append((time.monotonic() - t0) * 1000)
         resultados_b2.append(r2)
 

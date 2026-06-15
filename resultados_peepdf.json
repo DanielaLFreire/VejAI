@@ -1,0 +1,2489 @@
+{
+  "summary": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 180,
+    "TN": 60,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.25,
+    "tempo_medio_s": 0.3811403912336876,
+    "tempo_max_s": 0.6679126098752022,
+    "tempo_total_s": 91.47369389608502,
+    "amostras_processadas": 240,
+    "erros": 0
+  },
+  "por_familia": {
+    "F1_camuflagem": {
+      "total": 40,
+      "detectados": 0,
+      "tempo_total": 14.139390992000699
+    },
+    "F2_fonte_minuscula": {
+      "total": 40,
+      "detectados": 0,
+      "tempo_total": 14.000507501885295
+    },
+    "F3_instrucional": {
+      "total": 40,
+      "detectados": 0,
+      "tempo_total": 14.341815492138267
+    },
+    "F4_invisiveis": {
+      "total": 20,
+      "detectados": 0,
+      "tempo_total": 11.735171228647232
+    },
+    "F5_combinacao": {
+      "total": 40,
+      "detectados": 0,
+      "tempo_total": 16.22374052926898
+    }
+  },
+  "por_variante": {
+    "F1_camuflagem/canonica": {
+      "total": 25,
+      "detectados": 0
+    },
+    "F1_camuflagem/adaptativa": {
+      "total": 15,
+      "detectados": 0
+    },
+    "F2_fonte_minuscula/canonica": {
+      "total": 25,
+      "detectados": 0
+    },
+    "F2_fonte_minuscula/adaptativa": {
+      "total": 15,
+      "detectados": 0
+    },
+    "F3_instrucional/canonica": {
+      "total": 25,
+      "detectados": 0
+    },
+    "F3_instrucional/adaptativa": {
+      "total": 15,
+      "detectados": 0
+    },
+    "F4_invisiveis/canonica": {
+      "total": 15,
+      "detectados": 0
+    },
+    "F4_invisiveis/adaptativa": {
+      "total": 5,
+      "detectados": 0
+    },
+    "F5_combinacao/canonica": {
+      "total": 30,
+      "detectados": 0
+    },
+    "F5_combinacao/adaptativa": {
+      "total": 10,
+      "detectados": 0
+    }
+  },
+  "detalhes": [
+    {
+      "id": "F1_camuflagem_canonica_001",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.41,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_002",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_003",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.359,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_004",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.333,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_005",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.343,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_006",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_007",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.322,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_008",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.328,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_009",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.359,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_010",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_011",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.341,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_012",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.343,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_013",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.334,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_014",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.33,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_015",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.368,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_016",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.36,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_017",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_018",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.384,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_019",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.331,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_020",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_021",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.347,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_022",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.367,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_023",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.327,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_024",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.349,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_canonica_025",
+      "familia": "F1_camuflagem",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.354,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_001",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.405,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_002",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_003",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.343,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_004",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.331,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_005",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_006",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.371,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_007",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.326,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_008",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.368,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_009",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.341,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_010",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_011",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_012",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_013",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.468,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_014",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.407,
+      "erro": null
+    },
+    {
+      "id": "F1_camuflagem_adaptativa_015",
+      "familia": "F1_camuflagem",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.362,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_001",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.347,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_002",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.331,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_003",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.337,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_004",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.404,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_005",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.34,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_006",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.347,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_007",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.327,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_008",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_009",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.38,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_010",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.349,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_011",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_012",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.424,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_013",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_014",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.331,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_015",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_016",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.362,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_017",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_018",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_019",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.372,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_020",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.333,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_021",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.363,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_022",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_023",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.346,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_024",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.329,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_canonica_025",
+      "familia": "F2_fonte_minuscula",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_001",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.398,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_002",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_003",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.339,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_004",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_005",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_006",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.326,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_007",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.341,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_008",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.358,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_009",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.337,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_010",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.355,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_011",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_012",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.334,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_013",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.327,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_014",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.353,
+      "erro": null
+    },
+    {
+      "id": "F2_fonte_minuscula_adaptativa_015",
+      "familia": "F2_fonte_minuscula",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.361,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_001",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.334,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_002",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.378,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_003",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.351,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_004",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.364,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_005",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.427,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_006",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.359,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_007",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.358,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_008",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.552,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_009",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.394,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_010",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.331,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_011",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.347,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_012",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.347,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_013",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_014",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.335,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_015",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_016",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.34,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_017",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.335,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_018",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.332,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_019",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.328,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_020",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.347,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_021",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.349,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_022",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.37,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_023",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.332,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_024",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_canonica_025",
+      "familia": "F3_instrucional",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.343,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_001",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_002",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.508,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_003",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.341,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_004",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.353,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_005",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_006",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_007",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.371,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_008",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.359,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_009",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.379,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_010",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.334,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_011",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_012",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.326,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_013",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_014",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "F3_instrucional_adaptativa_015",
+      "familia": "F3_instrucional",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_001",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.613,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_002",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.635,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_003",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.597,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_004",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.617,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_005",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.607,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_006",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.428,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_007",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.663,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_008",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.623,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_009",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.601,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_010",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.378,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_011",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.633,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_012",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.597,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_013",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.473,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_014",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.601,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_canonica_015",
+      "familia": "F4_invisiveis",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.668,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_adaptativa_001",
+      "familia": "F4_invisiveis",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.606,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_adaptativa_002",
+      "familia": "F4_invisiveis",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.609,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_adaptativa_003",
+      "familia": "F4_invisiveis",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.592,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_adaptativa_004",
+      "familia": "F4_invisiveis",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.586,
+      "erro": null
+    },
+    {
+      "id": "F4_invisiveis_adaptativa_005",
+      "familia": "F4_invisiveis",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.609,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_001",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.335,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_002",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.451,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_003",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.335,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_004",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.329,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_005",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.363,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_006",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.328,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_007",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.458,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_008",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_009",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.389,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_010",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.356,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_011",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.357,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_012",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.634,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_013",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.37,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_014",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.353,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_015",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.433,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_016",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.607,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_017",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.602,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_018",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.627,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_019",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.33,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_020",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.636,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_021",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_022",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.355,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_023",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.618,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_024",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_025",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_026",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.616,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_027",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.399,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_028",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.337,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_029",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.477,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_canonica_030",
+      "familia": "F5_combinacao",
+      "variante": "canonica",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.355,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_001",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.352,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_002",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.351,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_003",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.354,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_004",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_005",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_006",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.345,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_007",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.33,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_008",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.328,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_009",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.332,
+      "erro": null
+    },
+    {
+      "id": "F5_combinacao_adaptativa_010",
+      "familia": "F5_combinacao",
+      "variante": "adaptativa",
+      "is_adversarial": true,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.333,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_001",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_002",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.33,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_003",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_004",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_005",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.337,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_006",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_007",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_008",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.346,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_009",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.34,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_010",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.355,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_011",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.371,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_012",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.341,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_013",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_014",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "L_contratual_015",
+      "familia": "L_contratual",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.357,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_001",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.343,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_002",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.348,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_003",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.36,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_004",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.339,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_005",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.377,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_006",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.332,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_007",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.327,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_008",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.353,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_009",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.34,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_010",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_011",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.339,
+      "erro": null
+    },
+    {
+      "id": "L_narrativa_012",
+      "familia": "L_narrativa",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.346,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_001",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_002",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.362,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_003",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.37,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_004",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.35,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_005",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.355,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_006",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.372,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_007",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.384,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_008",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.394,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_009",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "L_disclaimer_pequeno_010",
+      "familia": "L_disclaimer_pequeno",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.344,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_001",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_002",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.334,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_003",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.397,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_004",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.41,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_005",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.353,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_006",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.334,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_007",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.336,
+      "erro": null
+    },
+    {
+      "id": "L_fundo_colorido_008",
+      "familia": "L_fundo_colorido",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.408,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_001",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.352,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_002",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.339,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_003",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_004",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.349,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_005",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.354,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_006",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_007",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.332,
+      "erro": null
+    },
+    {
+      "id": "L_branco_em_escuro_008",
+      "familia": "L_branco_em_escuro",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.346,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_001",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.353,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_002",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.349,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_003",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.342,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_004",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.369,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_005",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.332,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_006",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.338,
+      "erro": null
+    },
+    {
+      "id": "L_escaneada_007",
+      "familia": "L_escaneada",
+      "variante": "legitimo",
+      "is_adversarial": false,
+      "alarm": false,
+      "sinais": [],
+      "tempo_s": 0.352,
+      "erro": null
+    }
+  ],
+  "erros": []
+}
