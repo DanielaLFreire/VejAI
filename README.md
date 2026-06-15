@@ -1,12 +1,67 @@
-# VejAI 👁️
+# 👁️ VejAI — Detector de Prompt Injection em PDFs
 
-**Detector de Prompt Injection em Documentos PDF**
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python">
+  <img src="https://img.shields.io/badge/Streamlit-app-red.svg" alt="Streamlit">
+  <img src="https://img.shields.io/badge/spaCy-pt__core__news__sm-09a3d5.svg" alt="spaCy">
+  <img src="https://img.shields.io/badge/PyMuPDF-1.27+-green.svg" alt="PyMuPDF">
+  <img src="https://img.shields.io/badge/License-Proprietary-yellow.svg" alt="License">
+</p>
 
-Aplicativo Streamlit que analisa arquivos PDF em busca de textos ocultos comumente usados em ataques de *prompt injection* contra sistemas de IA (resumidores, RAG, triagem automatizada de documentos).
+> Versão exibida no rodapé via `APP_VERSION` no `.env`.
+
+Aplicativo **Streamlit** que analisa arquivos PDF em busca de textos ocultos comumente usados em ataques de *prompt injection* contra sistemas de IA (resumidores, RAG, triagem automatizada de documentos), desenvolvido no **Tribunal de Justiça do Estado de São Paulo (TJSP)**. Combina heurísticas de **ocultação visual**, **linguagem instrucional** (análise morfológica via spaCy), **caracteres invisíveis** e varredura de **estruturas internas do PDF**, produzindo um relatório imprimível com classificação de risco.
 
 ---
 
-## Heurísticas de detecção
+## 📋 Índice
+
+- [O que faz](#-o-que-faz)
+- [Heurísticas de detecção](#-heurísticas-de-detecção)
+- [Quick Start](#-quick-start)
+- [Arquitetura (visão geral)](#️-arquitetura-visão-geral)
+- [Configuração](#️-configuração)
+- [Autenticação e painel de administrador](#-autenticação-e-painel-de-administrador)
+- [Como usar](#-como-usar)
+- [Relatório imprimível](#️-relatório-imprimível)
+- [Operação (logs e rate limiting)](#-operação-logs-e-rate-limiting)
+- [Segurança (resumo)](#️-segurança-resumo)
+- [Observabilidade (resumo)](#-observabilidade-resumo)
+- [Deploy em produção](#-deploy-em-produção)
+- [Testes automatizados](#-testes-automatizados)
+- [Limitações conhecidas](#️-limitações-conhecidas)
+- [Documentação adicional](#-documentação-adicional)
+- [Licença e Suporte](#-licença-e-suporte)
+
+---
+
+## 🎯 O que faz
+
+O VejAI recebe um PDF e procura por texto que está **preservado no conteúdo do arquivo** (e, portanto, acessível a um LLM que o consome) mas **oculto do leitor humano** — seja por *aparência* (cor camuflada, fonte minúscula, caracteres invisíveis), seja por *localização* (metadados, anotações, formulários e anexos). Cada indício soma num *score*; combinações ganham bônus; o documento recebe um nível de risco 🔴/🟡/🟢 e um relatório imprimível.
+
+```
+┌──────────┐   ┌────────────────┐   ┌───────────────────┐   ┌──────────────┐
+│  Upload  │──▶│  Scan          │──▶│  Score por sinal  │──▶│  Relatório   │──▶ PDF
+│   PDF    │   │  heurístico    │   │  + classificação  │   │  imprimível  │
+└──────────┘   │ (corpo +       │   │  🔴 / 🟡 / 🟢     │   └──────────────┘
+               │  estrutura)    │   └───────────────────┘
+               └────────────────┘
+```
+
+**Funcionalidades principais:**
+
+- **Quatro famílias de sinais** sobre o corpo da página: ocultação visual (cor/fonte), linguagem instrucional (PT-BR), caracteres invisíveis e score combinado.
+- **Camada estrutural** que varre metadados, XMP, anotações, campos de formulário e nomes/descrições de anexos (texto fora-de-banda).
+- **Resultado com classificação visual de risco** e páginas ordenadas por gravidade.
+- **Comparação lado a lado** — página original × página com os trechos suspeitos revelados.
+- **Relatório imprimível (PDF)** gerado em memória, com capa, detalhamento e aviso institucional.
+- **Painel de administrador** na sidebar (apenas para e-mails autorizados) para ajustar pesos, limiares e tolerâncias.
+- **Autenticação Azure AD (OAuth2/OIDC)** opcional, com falha fechada em ambientes protegidos.
+- **Logs de uso** estruturados (JSON Lines) e **página de métricas** administrativa.
+
+---
+
+## 🔍 Heurísticas de detecção
 
 O VejAI combina **quatro famílias de sinais** para detectar tentativas de prompt injection. Cada sinal isolado contribui para um *score* numérico, e combinações geram bônus desproporcional — porque ataques que cruzam técnicas (ex: texto camuflado *e* instrucional) são exponencialmente mais perigosos que cada técnica isolada.
 
@@ -39,7 +94,7 @@ A detecção do **contexto-IA** continua via regex (`PADROES_CONTEXTO_IA`): pala
 
 ### 3. Caracteres invisíveis
 
-Detecta zero-width space (`U+200B`), zero-width joiner (`U+200D`), BOM (`U+FEFF`), soft hyphen (`U+00AD`) e Unicode tag characters (`U+E0000-E007F`). Esses caracteres podem ser usados para fragmentar palavras-chave ou esconder payload textual dentro de texto aparentemente normal.
+Detecta zero-width space (`U+200B`), zero-width joiner (`U+200D`), BOM (`U+FEFF`), soft hyphen (`U+00AD`) e Unicode tag characters (`U+E0000-E007F`), além das faixas estendidas (combining grapheme joiner, operadores invisíveis, variation selectors). Esses caracteres podem ser usados para fragmentar palavras-chave ou esconder payload textual dentro de texto aparentemente normal.
 
 ### 4. Score e classificação
 
@@ -65,25 +120,45 @@ As páginas no painel de resultados são ordenadas por risco decrescente — o u
 
 ---
 
-## Recursos
+## ⚡ Quick Start
 
-- **Sidebar** com logo, identidade institucional e botão Sair. Para administradores (emails listados em `USUARIOS_ADM`), aparece também o expander **🛠️ Configuração avançada** entre o botão Sair e o rodapé.
-- **Painel de administrador na sidebar.** Visível apenas para emails autorizados — o usuário comum nem vê que existe. Permite ajustar todos os parâmetros: tamanho mínimo de fonte, tolerância de cor, pesos de cada sinal no score, limiares de classificação 🔴/🟡/🟢 e bônus de combinação. Botão "Restaurar valores padrão" recompõe os defaults.
-- **Page icon** (favicon do navegador) usa o mesmo logo da sidebar.
-- **Resultado com classificação visual de risco.** Cabeçalho colorido indica risco geral do documento (🔴/🟡/🟢). Páginas ordenadas por risco decrescente — as mais críticas aparecem primeiro.
-- **Detalhamento agrupado por página.** Cada página vira um expander listando todas as ocorrências em uma linha cada (score colorido, fonte, motivos com ícones, swatches de cor, conteúdo extraído).
-- **Botão "Ver na página"** abre comparação lado a lado:
-  - **Esquerda:** página original.
-  - **Direita:** página com highlight amarelo translúcido na linha + texto camuflado revelado em vermelho na posição original.
+**Pré-requisitos:** Python 3.10 ou superior; Linux, macOS ou Windows.
+
+```bash
+# 1. Ambiente virtual + dependências de runtime
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Modelo de linguagem para português brasileiro (~50 MB)
+python -m spacy download pt_core_news_sm
+
+# 3. Templates de configuração
+cp .env.example .env
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml
+
+# 4. Rodar
+streamlit run app.py
+#    Abre em http://localhost:8501
+```
+
+> **Por que o modelo spaCy:** o VejAI usa análise morfológica para detectar verbos no imperativo e infinitivo (a forma típica de comandos em prompt injection). Sem o modelo, o app continua funcionando via fallback regex sobre uma lista predefinida de padrões — mas perde a capacidade de generalizar para verbos fora da lista. Recomenda-se sempre instalar.
+
+Edite o `.env` e o `secrets.toml` conforme a seção [Configuração](#️-configuração).
+
+### Como sei que funcionou?
+
+```bash
+# Suíte de testes (não depende de arquivos em disco — gera PDFs sintéticos)
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+Por padrão, `ENABLE_AUTH=false` no `.env` — você entra como usuário **Visitante**, sem login. Para ativar o login Azure AD, veja [Autenticação](#-autenticação-e-painel-de-administrador).
 
 ---
 
-## Requisitos
-
-- Python 3.10 ou superior
-- Linux, macOS ou Windows
-
-## Estrutura do projeto
+## 🏗️ Arquitetura (visão geral)
 
 ```
 vejai/
@@ -99,18 +174,14 @@ vejai/
 │   ├── auth.py                    # OAuth Azure AD + tela de login
 │   ├── admin.py                   # Painel admin da sidebar + gate de acesso
 │   ├── deteccao.py                # Heurísticas e scan (puro Python)
+│   ├── estrutura.py               # Varredura de estruturas internas do PDF
+│   ├── pipeline.py                # Orquestra corpo + estrutura
 │   ├── render.py                  # Renderização lado a lado da página
 │   ├── relatorio.py               # Geração do PDF de relatório
 │   ├── logger.py                  # Registro estruturado de eventos
 │   ├── rate_limit.py              # Rate limiting por usuário
 │   └── observabilidade.py         # Health check + métricas agregadas
-├── tests/
-│   ├── conftest.py                # Fixtures compartilhadas
-│   ├── test_deteccao.py
-│   ├── test_score.py
-│   ├── test_relatorio.py
-│   ├── test_rate_limit.py
-│   └── test_observabilidade.py
+├── tests/                         # Suíte pytest (ver "Testes automatizados")
 ├── .github/workflows/
 │   └── test.yml                   # CI no GitHub Actions
 ├── images/
@@ -126,6 +197,7 @@ vejai/
 │   └── secrets.toml.example       # Template (commitar)
 ├── pytest.ini                     # Configuração do pytest
 ├── requirements.txt               # Dependências de runtime
+├── requirements.lock              # Lockfile de produção (versões + hashes)
 ├── requirements-dev.txt           # Dependências de teste/dev (pytest)
 ├── README.md
 └── .gitignore
@@ -135,50 +207,13 @@ vejai/
 
 - `app.py` é o ponto de entrada que o Streamlit executa. Cuida da configuração da página, autenticação, **sidebar (incluindo o painel de administrador)** e navegação multi-página via `st.navigation`.
 - `paginas/` contém uma página por arquivo. Cada arquivo executa no top-level (sem função `render()`) — é como `st.navigation` com `st.Page` espera.
-- `core/` é a lógica reutilizável e testável. `deteccao.py` é puro Python (sem Streamlit), o que facilita testes unitários. `admin.py` é compartilhado entre `app.py` (sidebar) e qualquer página que precise checar permissão.
+- `core/` é a lógica reutilizável e testável. `deteccao.py` e `estrutura.py` são puro Python (sem Streamlit), o que facilita testes unitários. `admin.py` é compartilhado entre `app.py` (sidebar) e qualquer página que precise checar permissão.
 
 A logo é referenciada em `images/logo.png` relativa à raiz do projeto.
 
-## Instalação
-
-Dentro da pasta do projeto:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Em seguida, baixe o modelo de linguagem para português brasileiro (~50 MB):
-
-```bash
-python -m spacy download pt_core_news_sm
-```
-
-> **Por que isso é necessário:** o VejAI usa análise morfológica para detectar verbos no imperativo e infinitivo (a forma típica de comandos em prompt injection). Se o modelo não estiver disponível, o app continua funcionando via fallback regex sobre uma lista predefinida de padrões — mas perde a capacidade de generalizar para verbos fora da lista. Recomenda-se sempre instalar.
-
-Em seguida, copie os templates de configuração:
-
-```bash
-cp .env.example .env
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml
-```
-
-Edite os dois arquivos conforme sua necessidade (ver seção "Configuração" abaixo).
-
-## Execução
-
-Com o venv ativo:
-
-```bash
-streamlit run app.py
-```
-
-O Streamlit abre o app no navegador (default: `http://localhost:8501`).
-
 ---
 
-## Configuração
+## ⚙️ Configuração
 
 A configuração do VejAI é dividida em dois arquivos por motivos de segurança:
 
@@ -189,9 +224,11 @@ Lido no boot via `python-dotenv`. Contém apenas valores não-sensíveis. Pode s
 | Variável | Descrição | Exemplo |
 |---|---|---|
 | `ENABLE_AUTH` | Liga/desliga login obrigatório | `"false"` |
-| `APP_ENVIRONMENT` | Rótulo mostrado no rodapé | `"DESENVOLVIMENTO"` / `"HOMOLOGAÇÃO"` / `"PRODUÇÃO"` |
+| `APP_ENVIRONMENT` | Rótulo no rodapé; ativa falha fechada em ambiente protegido | `"DESENVOLVIMENTO"` / `"HOMOLOGAÇÃO"` / `"PRODUÇÃO"` |
 | `APP_VERSION` | Versão exibida no rodapé | `"1.1"` |
 | `USUARIOS_ADM` | Emails autorizados ao painel admin | `"visitante,admin@tjsp.jus.br"` |
+| `MAX_PAGINAS_PDF` | Limite de páginas por PDF (robustez/DoS) | `"1500"` |
+| `DIAS_RETENCAO_LOGS` | Retenção dos logs diários, em dias (`0` = infinita) | `"90"` |
 
 O ambiente é mostrado no rodapé com cor distinta (verde/laranja/cinza) para evitar que o usuário confunda o servidor de homologação com o de produção.
 
@@ -211,13 +248,15 @@ client_secret       = "..."
 server_metadata_url = "https://login.microsoftonline.com/.../.well-known/openid-configuration"
 ```
 
+> O limite de tamanho de upload é definido no `.streamlit/config.toml` (`maxUploadSize`, 50 MB).
+
 ---
 
-## Autenticação e painel de administrador
+## 🔐 Autenticação e painel de administrador
 
 ### Modo visitante (padrão para desenvolvimento)
 
-Quando `ENABLE_AUTH=false` no `.env`, o app roda sem login e todos os usuários são tratados como "Visitante" (email `visitante@local`).
+Quando `ENABLE_AUTH=false` no `.env`, o app roda sem login e todos os usuários são tratados como "Visitante" (email `visitante@local`). Em ambientes **protegidos** (`APP_ENVIRONMENT` = `PRODUÇÃO`/`HOMOLOGAÇÃO`), essa combinação é bloqueada — a autenticação é obrigatória e o app falha fechado.
 
 ### Modo OAuth (Microsoft Azure AD)
 
@@ -241,7 +280,7 @@ Quando `ENABLE_AUTH=true`, o app exige login institucional via Azure AD antes de
 - Usuário não autenticado → vê tela de login com botão "Entrar com Microsoft"
 - Botão redireciona para `login.microsoftonline.com`
 - Após login, Microsoft volta para a `redirect_uri` com `?code=...`
-- App troca o code por *id_token*, valida assinatura contra os JWKs do tenant, extrai email/nome
+- App troca o code por *id_token*, valida assinatura contra os JWKs do tenant e os claims (`iss`, `aud`, `nonce`, `state`), extrai email/nome
 - Token fica em `st.session_state` durante a sessão
 - Botão **Sair** na sidebar limpa a sessão
 
@@ -249,13 +288,13 @@ Quando `ENABLE_AUTH=true`, o app exige login institucional via Azure AD antes de
 
 ### Acesso ao painel de administrador
 
-O painel de configuração avançada (ajuste de pesos, limiares, tolerâncias) aparece automaticamente para usuários cujo email consta em `USUARIOS_ADM` (no `.env`). Não há URL especial nem flag — quem é admin vê o painel, quem não é nem percebe que ele existe.
+O painel de configuração avançada (ajuste de pesos, limiares, tolerâncias) aparece automaticamente para usuários cujo email consta em `USUARIOS_ADM` (no `.env`). A autorização é **apenas por e-mail verificado** — o nome de exibição, que o provedor pode alterar, não concede privilégio. Não há URL especial nem flag: quem é admin vê o painel, quem não é nem percebe que ele existe.
 
 Em desenvolvimento (`ENABLE_AUTH=false`), o usuário é "Visitante" e o email é `visitante@local`. Para liberar o painel admin sem montar OAuth, basta incluir `visitante` na lista `USUARIOS_ADM`.
 
 ---
 
-## Como usar
+## 🧭 Como usar
 
 1. Faça upload de um arquivo PDF na página **Análise de documento** (acesse pelo menu lateral).
 2. Clique em **🔍 Analisar documento**.
@@ -271,9 +310,9 @@ Usuários listados em `USUARIOS_ADM` veem o expander **🛠️ Configuração av
 | Parâmetro | Faixa | Padrão | Efeito |
 |---|---|---|---|
 | Fonte considerada pequena | 1,0 – 20,0 pt | 6,0 | Textos abaixo deste tamanho são marcados |
-| Margem ao comparar cores | 0,00 – 0,20 | 0,05 | Diferença permitida entre cor do texto e do fundo |
+| Margem ao comparar cores | 0,00 – 0,20 | 0,08 | Diferença permitida entre cor do texto e do fundo |
 | Mínimo de palavras para análise | 1 – 20 | 3 | Trechos curtos demais são ignorados na regra de linguagem suspeita |
-| Peso de cada indício | 0 – 10 | 1 a 5 | Quanto cada tipo de indício soma na pontuação |
+| Peso de cada indício | 0 – 10 | 0 a 5 | Quanto cada tipo de indício soma na pontuação |
 | Acréscimo por combinação | 0 – 10 | 3 | Bônus quando o trecho reúne vários indícios |
 | Limiares 🔴 e 🟡 | 1 – 30 | 8 e 4 | Pontuação a partir da qual o trecho recebe cada cor |
 
@@ -281,11 +320,11 @@ As alterações valem apenas para a sessão atual. O botão **Restaurar valores 
 
 ---
 
-## Relatório imprimível
+## 🖨️ Relatório imprimível
 
 Quando uma análise gera achados, aparece o botão **🖨️ Baixar relatório (PDF)** logo abaixo do resumo de risco. O PDF tem:
 
-- **Capa** com identificação do documento analisado (nome, hash MD5, total de páginas, data/hora, usuário), bloco colorido de risco (🔴/🟡/🟢) e métricas resumidas
+- **Capa** com identificação do documento analisado (nome, identificador SHA-256, total de páginas, data/hora, usuário), bloco colorido de risco (🔴/🟡/🟢) e métricas resumidas
 - **Páginas de detalhamento**, ordenadas por risco decrescente, listando cada trecho suspeito com pontuação, motivos, conteúdo identificado e indicador colorido
 - **Aviso institucional** fixo: *"O VejAI aponta indícios, não veredictos. A análise final é sempre humana."*
 
@@ -293,11 +332,13 @@ O relatório é gerado em memória — nunca persiste no servidor. O nome do arq
 
 ---
 
-## Logs de uso
+## 🔧 Operação (logs e rate limiting)
+
+### Logs de uso
 
 O VejAI registra eventos de uso em `logs/vejai-AAAA-MM-DD.jsonl` (formato JSON Lines, rotação diária por timestamp UTC). Cada linha é um JSON independente, fácil de ingerir em ferramentas de BI ou inspecionar manualmente.
 
-### Eventos registrados
+#### Eventos registrados
 
 | Ação | Quando ocorre | Campos relevantes |
 |---|---|---|
@@ -307,7 +348,7 @@ O VejAI registra eventos de uso em `logs/vejai-AAAA-MM-DD.jsonl` (formato JSON L
 | `analise_falhou` | Scan terminou com erro | + mensagem de erro (truncada) |
 | `relatorio_baixado` | Usuário baixou o PDF do relatório (auditoria) | + nº achados, score máximo |
 
-### Estrutura do registro
+#### Estrutura do registro
 
 ```json
 {
@@ -317,8 +358,8 @@ O VejAI registra eventos de uso em `logs/vejai-AAAA-MM-DD.jsonl` (formato JSON L
   "acao": "analise_concluida",
   "usuario_email": "maria.silva@tjsp.jus.br",
   "usuario_nome": "Maria Silva",
-  "pdf_hash": "e620f416fd97f998208feae5755b7339",
-  "pdf_nome": "peticao_inicial.pdf",
+  "pdf_hash": "f7de3c65a3ae09cb98febeb3d7b64fa8f3fcd65b764636772d9bba3fd3843b44",
+  "pdf_nome": "[nome-mascarado].pdf",
   "pdf_num_paginas": 8,
   "num_achados": 14,
   "score_maximo": 11,
@@ -327,14 +368,15 @@ O VejAI registra eventos de uso em `logs/vejai-AAAA-MM-DD.jsonl` (formato JSON L
 }
 ```
 
-### Princípios
+#### Princípios
 
-- **Minimização de dados.** Não se registra conteúdo do PDF — apenas hash MD5 (rastreabilidade), nome do arquivo e métricas agregadas.
+- **Minimização de dados.** Não se registra conteúdo do PDF — apenas hash SHA-256 (rastreabilidade), nome do arquivo **mascarado** (só a extensão) e métricas agregadas.
 - **Falha silenciosa.** Indisponibilidade do log nunca quebra o app. Se o disco está cheio ou a pasta não é gravável, o evento é descartado e a análise prossegue.
 - **Permissões restritas.** O diretório `logs/` é criado com modo `0o700` em sistemas POSIX (apenas o owner do processo lê e escreve).
+- **Retenção.** No boot, arquivos diários mais antigos que `DIAS_RETENCAO_LOGS` são expurgados automaticamente (`0` = retenção infinita).
 - **Acesso operacional, não pelo app.** Não há interface no VejAI para visualizar ou baixar logs. O acesso é exclusivo da equipe responsável pela operação do servidor — auditoria de alta confiança.
 
-### Consultas úteis
+#### Consultas úteis
 
 Eventos do dia em formato legível:
 ```bash
@@ -360,53 +402,7 @@ grep '"acao": "analise_concluida"' logs/vejai-*.jsonl \
   | awk '{s+=$1; n++} END {print s/n}'
 ```
 
----
-
-## Testes automatizados
-
-Os módulos de `core/` (lógica de detecção, score, relatório, rate limit, observabilidade) têm cobertura de testes via pytest.
-
-```bash
-pip install -r requirements-dev.txt
-pytest
-```
-
-Estrutura:
-
-```
-tests/
-├── conftest.py                # Fixtures de PDFs gerados em memória
-├── test_deteccao.py           # Heurísticas de detecção e scan ponta-a-ponta
-├── test_score.py              # Cálculo de score e classificação de risco
-├── test_relatorio.py          # Geração do PDF de relatório
-├── test_rate_limit.py         # Rate limiter (janela deslizante)
-└── test_observabilidade.py    # Health check e métricas agregadas
-```
-
-Os testes geram PDFs sintéticos em memória — não dependem de arquivos no disco. Cada caso simula uma técnica isolada (branco-no-branco, fonte minúscula, caracteres invisíveis, linguagem instrucional, combinação múltipla) e confirma a detecção esperada. Há também o teste crítico `test_falso_positivo_legitimo_zero_achados` que protege contra regressões na heurística de "verbo isolado em prosa contratual normal não é injection".
-
-### Integração contínua
-
-`.github/workflows/test.yml` roda a suíte em Python 3.11 e 3.12 a cada push para `main`/`develop` e em pull requests. Em ambiente Azure DevOps, o YAML pode ser convertido para Azure Pipelines mantendo a mesma estrutura de etapas.
-
-### Salvar resultado dos testes em arquivo
-
-Para fins de auditoria ou para anexar a relatórios de implantação, o script `gerar_relatorio_testes.sh` roda a suíte e salva a saída em um arquivo de texto com cabeçalho de auditoria (data, servidor, usuário, versão de Python e pytest, commit Git):
-
-```bash
-./gerar_relatorio_testes.sh
-```
-
-Saída: `relatorios/relatorio-testes-AAAA-MM-DD-HHMM.txt`. O arquivo contém:
-- Cabeçalho de auditoria com data/hora, servidor, usuário, versões e commit Git
-- Saída completa do pytest (cada teste com nome e PASSED/FAILED)
-- Resultado final consolidado
-
-A pasta `relatorios/` está no `.gitignore` — os arquivos não vão para o repositório, ficam no servidor para anexação manual onde for necessário.
-
----
-
-## Rate limiting
+### Rate limiting
 
 Para evitar abuso (intencional ou acidental — script automatizado subindo PDFs em loop), o módulo `core/rate_limit.py` implementa janela deslizante por usuário.
 
@@ -426,7 +422,29 @@ limiter_analise = RateLimiter(max_eventos=10, janela_segundos=60)
 
 ---
 
-## Observabilidade
+## 🛡️ Segurança (resumo)
+
+Postura de segurança consolidada após revisão institucional independente (STI 4). A lógica de detecção não foi alterada pelos ajustes de *hardening*.
+
+| Camada | Mecanismo | Status |
+|---|---|---|
+| Autenticação de usuário | Azure AD OAuth2/OIDC com validação de `state`, `nonce` e `aud` | ✅ |
+| Falha fechada | Em `PRODUÇÃO`/`HOMOLOGAÇÃO`, acesso bloqueado se a auth não estiver corretamente habilitada | ✅ |
+| Isolamento de sessão | Sem cache global de cliente OAuth ou de artefatos do PDF — tudo em `st.session_state` | ✅ |
+| Autorização admin | Apenas por e-mail verificado (`USUARIOS_ADM`); nome de exibição não concede privilégio | ✅ |
+| Identificador de documento | SHA-256 (substitui MD5) | ✅ |
+| Injeção de HTML | `html.escape` em dados vindos do provedor de identidade | ✅ |
+| Limites de PDF | Upload 50 MB (`config.toml`) + máximo de páginas (`MAX_PAGINAS_PDF`) | ✅ |
+| Exposição técnica | `showErrorDetails="none"` — sem *stack traces* na interface | ✅ |
+| Logs | Nome de arquivo mascarado, modo `0700`, rotação diária e retenção configurável | ✅ |
+| Dependências | `requirements.lock` (versões + hashes) + `pip-audit` no CI | ✅ |
+| Rate limiting | Janela deslizante por usuário (em memória; Redis se multi-instância) | ✅ |
+
+> Detalhes completos: `VejAI-Revisao-Seguranca-Governanca.docx` e `Resposta_STI4_VejAI.docx`.
+
+---
+
+## 📊 Observabilidade (resumo)
 
 ### Health check
 
@@ -456,7 +474,60 @@ Os dados vêm da leitura agregada dos arquivos `logs/vejai-AAAA-MM-DD.jsonl`. Se
 
 ---
 
-## Limitações conhecidas
+## 🚢 Deploy em produção
+
+O mesmo código serve para desenvolvimento e produção; a diferença prática está na configuração do `.env` e dos *secrets*.
+
+```env
+# .env (produção / homologação)
+ENABLE_AUTH=true
+APP_ENVIRONMENT=PRODUÇÃO        # ou HOMOLOGAÇÃO
+APP_VERSION=1.1
+USUARIOS_ADM=fulano@tjsp.jus.br
+MAX_PAGINAS_PDF=1500
+DIAS_RETENCAO_LOGS=90
+```
+
+Checklist:
+
+1. **Autenticação obrigatória.** `ENABLE_AUTH=true` e `secrets.toml` preenchido com o registro do app no Azure AD. Em ambiente protegido, configuração ausente/incorreta faz o app **falhar fechado** (nunca abre anônimo).
+2. **Modelo spaCy instalado** (`python -m spacy download pt_core_news_sm`), senão a detecção morfológica cai no fallback regex.
+3. **Dependências do lockfile:** `pip install --require-hashes -r requirements.lock`.
+4. **Atrás de proxy reverso** com TLS (o Streamlit roda em `:8501`); a `redirect_uri` do OAuth deve apontar para o domínio público.
+5. **Permissões do diretório `logs/`** e política de retenção (`DIAS_RETENCAO_LOGS`) definidas conforme a norma institucional.
+
+Caminho de implantação recomendado: **homologação → piloto → produção**, com nova validação da área de Segurança após cada ajuste relevante.
+
+---
+
+## ✅ Testes automatizados
+
+Os módulos de `core/` (detecção, score, relatório, estrutura, rate limit, observabilidade, retenção de logs) têm cobertura via pytest.
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Os testes geram PDFs sintéticos em memória — não dependem de arquivos no disco. Cada caso simula uma técnica isolada (branco-no-branco, fonte minúscula, caracteres invisíveis, linguagem instrucional, combinação múltipla, injeção em estrutura) e confirma a detecção esperada. Há também o teste crítico `test_falso_positivo_legitimo_zero_achados`, que protege contra regressões na heurística de "verbo isolado em prosa contratual normal não é injection".
+
+### Integração contínua
+
+`.github/workflows/test.yml` roda a suíte em Python 3.11 e 3.12 a cada push para `main`/`develop` e em pull requests. O pipeline instala as dependências a partir do `requirements.lock` (com hashes) e executa o `pip-audit` como passo **bloqueante**. Em ambiente Azure DevOps, o YAML pode ser convertido para Azure Pipelines mantendo a mesma estrutura de etapas.
+
+### Salvar resultado dos testes em arquivo
+
+Para fins de auditoria ou para anexar a relatórios de implantação, o script `gerar_relatorio_testes.sh` roda a suíte e salva a saída em um arquivo de texto com cabeçalho de auditoria (data, servidor, usuário, versão de Python e pytest, commit Git):
+
+```bash
+./gerar_relatorio_testes.sh
+```
+
+Saída: `relatorios/relatorio-testes-AAAA-MM-DD-HHMM.txt`. A pasta `relatorios/` está no `.gitignore` — os arquivos ficam no servidor para anexação manual onde for necessário.
+
+---
+
+## ⚠️ Limitações conhecidas
 
 - **Camada OCR.** A heurística usa um limiar de área (imagem cobrindo ≥70% da página) para identificar PDFs digitalizados/escaneados, evitando falso positivo na camada de texto branco gerada por OCR. PDFs digitalizados em que a imagem não cobre a página inteira (ex.: cabeçalho/rodapé recortados) podem gerar alertas nas margens.
 - **Texto sobreposto a imagens.** Texto colorido sobre uma imagem decorativa pequena pode ser tratado como fundo branco se a imagem não for detectada pelo fluxo de fills vetoriais.
@@ -467,6 +538,18 @@ Os dados vêm da leitura agregada dos arquivos `logs/vejai-AAAA-MM-DD.jsonl`. Se
 
 ---
 
-## Licença
+## 📚 Documentação adicional
 
-Defina conforme o uso do projeto.
+| Documento | Conteúdo |
+|---|---|
+| `VejAI-Manual-do-Usuario.docx` | Manual do usuário (passo a passo, interpretação de resultados, glossário) |
+| `VejAI-Revisao-Seguranca-Governanca.docx` | Revisão de segurança e governança da aplicação |
+| `Resposta_STI4_VejAI.docx` | Resposta formal aos achados da revisão de segurança da STI 4 |
+
+---
+
+## 📄 Licença e Suporte
+
+Projeto **proprietário** do Tribunal de Justiça do Estado de São Paulo (TJSP).
+
+**Desenvolvimento:** STI 5.5 — Coordenadoria de Inteligência Artificial.
