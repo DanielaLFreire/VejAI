@@ -94,6 +94,21 @@ _expurgo_inicial_logs()
 
 
 # =============================================================================
+# Manutenção de boot: pre-warm da análise (timeout / achado 1.4)
+# =============================================================================
+# Carrega o spaCy uma vez no processo-pai para que os subprocessos de análise
+# (timeout rígido) herdem o modelo já quente e não recarreguem a cada análise.
+@st.cache_resource
+def _prewarm_analise():
+    from core.analise_timeout import prewarm_analise
+    prewarm_analise()
+    return True
+
+
+_prewarm_analise()
+
+
+# =============================================================================
 # Autenticação
 # =============================================================================
 # Quando ENABLE_AUTH=true e o usuário não está logado, autenticar_usuario()
