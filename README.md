@@ -52,6 +52,7 @@ O VejAI recebe um PDF e procura por texto que está **preservado no conteúdo do
 
 - **Quatro famílias de sinais** sobre o corpo da página: ocultação visual (cor/fonte), linguagem instrucional (PT-BR), caracteres invisíveis e score combinado.
 - **Camada estrutural** que varre metadados, XMP, anotações, campos de formulário e nomes/descrições de anexos (texto fora-de-banda).
+- **Detecção de scripts e ações automáticas** embarcados no PDF (`/JavaScript`, `/OpenAction`, `/AA`, `/Launch`) — ameaça que mira o visualizador, não o LLM.
 - **Resultado com classificação visual de risco** e páginas ordenadas por gravidade.
 - **Comparação lado a lado** — página original × página com os trechos suspeitos revelados.
 - **Relatório imprimível (PDF)** gerado em memória, com capa, detalhamento e aviso institucional.
@@ -178,7 +179,9 @@ vejai/
 │   ├── admin.py                   # Painel admin da sidebar + gate de acesso
 │   ├── deteccao.py                # Heurísticas e scan (puro Python)
 │   ├── estrutura.py               # Varredura de estruturas internas do PDF
-│   ├── pipeline.py                # Orquestra corpo + estrutura
+│   ├── scripts.py                 # JavaScript embarcado e ações automáticas
+│   ├── pipeline.py                # Orquestra corpo + estrutura + scripts
+│   ├── analise_timeout.py         # Timeout rígido (análise em subprocesso)
 │   ├── render.py                  # Renderização lado a lado da página
 │   ├── relatorio.py               # Geração do PDF de relatório
 │   ├── logger.py                  # Registro estruturado de eventos
@@ -232,6 +235,7 @@ Lido no boot via `python-dotenv`. Contém apenas valores não-sensíveis. Pode s
 | `USUARIOS_ADM` | Emails autorizados ao painel admin | `"visitante,admin@tjsp.jus.br"` |
 | `MAX_PAGINAS_PDF` | Limite de páginas por PDF (robustez/DoS) | `"1500"` |
 | `DIAS_RETENCAO_LOGS` | Retenção dos logs diários, em dias (`0` = infinita) | `"90"` |
+| `TIMEOUT_ANALISE_SEGUNDOS` | Tempo limite por análise, em segundos (`0` = desligado) | `"120"` |
 
 O ambiente é mostrado no rodapé com cor distinta (verde/laranja/cinza) para evitar que o usuário confunda o servidor de homologação com o de produção.
 
@@ -438,6 +442,7 @@ Postura de segurança consolidada após revisão institucional independente (STI
 | Identificador de documento | SHA-256 (substitui MD5) | ✅ |
 | Injeção de HTML | `html.escape` em dados vindos do provedor de identidade | ✅ |
 | Limites de PDF | Upload 50 MB (`config.toml`) + máximo de páginas (`MAX_PAGINAS_PDF`) | ✅ |
+| Timeout / isolamento | Análise em subprocesso com tempo limite (`TIMEOUT_ANALISE_SEGUNDOS`); processo encerrado no estouro | ✅ |
 | Exposição técnica | `showErrorDetails="none"` — sem *stack traces* na interface | ✅ |
 | Logs | Nome de arquivo mascarado, modo `0700`, rotação diária e retenção configurável | ✅ |
 | Dependências | `requirements.lock` (versões + hashes) + `pip-audit` no CI | ✅ |
@@ -489,6 +494,7 @@ APP_VERSION=1.1
 USUARIOS_ADM=fulano@tjsp.jus.br
 MAX_PAGINAS_PDF=1500
 DIAS_RETENCAO_LOGS=90
+TIMEOUT_ANALISE_SEGUNDOS=120
 ```
 
 Checklist:
