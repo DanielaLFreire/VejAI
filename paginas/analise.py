@@ -18,7 +18,7 @@ from core.deteccao import (
     rgb_to_css,
     hash_pdf,
 )
-from core.pipeline import analisar_pdf
+from core.analise_timeout import analisar_pdf_com_timeout, AnaliseTimeout
 from core.render import renderizar_comparacao
 from core.logger import (
     log_analise_iniciada,
@@ -453,7 +453,7 @@ if arquivo is not None:
         t0 = time.monotonic()
         with st.spinner("Analisando o documento..."):
             try:
-                achados = analisar_pdf(pdf_bytes, config)
+                achados = analisar_pdf_com_timeout(pdf_bytes, config)
                 duracao = round(time.monotonic() - t0, 2)
 
                 st.session_state["achados"] = achados
@@ -490,6 +490,14 @@ if arquivo is not None:
                 # Atualiza health check — sonda externa pode usar este
                 # timestamp para detectar se a aplicação parou.
                 atualizar_health("ok")
+            except AnaliseTimeout:
+                _log.warning("Análise excedeu o tempo limite (timeout).")
+                st.error(
+                    "⏱️ A análise excedeu o tempo limite e foi interrompida. "
+                    "O documento pode ser grande ou complexo demais."
+                )
+                st.session_state.pop("achados", None)
+                log_analise_falhou(usuario, pdf_h, nome_arquivo, "timeout")
             except Exception as e:
                 _log.exception("Falha ao processar o documento na análise.")
                 st.error(
