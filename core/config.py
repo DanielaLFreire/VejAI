@@ -76,6 +76,10 @@ MAX_PAGINAS_PDF = _int_env("MAX_PAGINAS_PDF", 1500)
 # (ver core.logger.expurgar_logs_antigos). 0 = retenção infinita.
 DIAS_RETENCAO_LOGS = _int_env("DIAS_RETENCAO_LOGS", 90)
 
+# Timeout rígido por análise, em segundos (achado 1.4 — STI 4). A análise
+# roda em subprocesso e é encerrada se exceder este tempo. 0 = desligado.
+TIMEOUT_ANALISE_SEGUNDOS = _int_env("TIMEOUT_ANALISE_SEGUNDOS", 120)
+
 
 # ============= Parâmetros padrão de detecção =============
 # Sobrescritíveis pelo painel de administrador na sessão.
