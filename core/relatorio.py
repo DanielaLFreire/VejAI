@@ -364,8 +364,9 @@ def gerar_relatorio_pdf(
             # Cada trecho suspeito
             for idx, f in enumerate(findings, 1):
                 if y > A4_H - 180:
-                    # Quebra de página dentro do mesmo grupo
-                    _desenhar_rodape(page, doc.page_count, doc.page_count, gerado_em)
+                    # Quebra de página dentro do mesmo grupo. O rodapé NÃO é
+                    # desenhado aqui: a numeração final só é conhecida no fim,
+                    # então é aplicada de uma vez no passo de paginação.
                     page = doc.new_page(width=A4_W, height=A4_H)
                     _desenhar_cabecalho(page)
                     y = 90
@@ -482,7 +483,7 @@ def gerar_relatorio_pdf(
 
         for idx, f in enumerate(achados_estrutura, 1):
             if y > A4_H - 170:
-                _desenhar_rodape(page, doc.page_count, doc.page_count, gerado_em)
+                # rodapé aplicado de uma vez no passo final de paginação
                 page = doc.new_page(width=A4_W, height=A4_H)
                 _desenhar_cabecalho(page)
                 y = 90

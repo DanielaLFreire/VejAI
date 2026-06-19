@@ -8,10 +8,11 @@ Fluxo authorization-code com validação de state, nonce e aud:
   4. Caso contrário -> tela de login (gera e guarda state+nonce), interrompe.
 
 Notas de segurança:
-  - state e nonce são gerados por tentativa de login, guardados em
-    st.session_state (escopo de usuário) e validados no retorno -- proteção
-    contra login-CSRF (state) e replay/confusão de token (nonce). aud é
-    validado contra o client_id.
+  - state é auto-contido e assinado com HMAC-SHA256 (_STATE_KEY), sem depender
+    de st.session_state -- funciona mesmo quando o proxy encerra o WebSocket
+    durante o redirect OAuth (ex.: Azure App Service). O nonce é embutido no
+    state e recuperado no callback para validação do id_token (proteção contra
+    replay). aud é validado contra o client_id.
   - A OAuth2Session NÃO é cacheada globalmente: apenas metadados públicos e
     JWKS (que praticamente não mudam) são cacheados. Uma instância nova é
     criada por execução, de modo que estado/callback/tokens nunca são
@@ -24,18 +25,28 @@ Notas de segurança:
 """
 
 import base64
+import hashlib
+import hmac
+import json
 import logging
+import os
 import secrets as _secrets
 from pathlib import Path
 
 import streamlit as st
 
-from core.config import ENABLE_AUTH, APP_ENVIRONMENT, LOGO_PATH
+from core.config import APP_ENVIRONMENT, ENABLE_AUTH, LOGO_PATH
 
 _log = logging.getLogger("vejai.auth")
 
 # Ambientes em que a autenticação é obrigatória (falha fechada).
 _AMBIENTES_PROTEGIDOS = {"PRODUÇÃO", "PRODUCAO", "HOMOLOGAÇÃO", "HOMOLOGACAO"}
+
+# Chave HMAC para state OAuth auto-contido.
+# STATE_SECRET compartilhado via env var permite multi-servidor sem sticky sessions.
+# Sem a env var, usa chave aleatória por processo (suficiente para instância única).
+_secret_env = os.environ.get("STATE_SECRET", "").encode()
+_STATE_KEY: bytes = _secret_env if _secret_env else _secrets.token_bytes(32)
 
 
 @st.cache_data
@@ -86,6 +97,33 @@ def _criar_cliente_oauth():
         scope="openid email profile",
         redirect_uri=st.secrets["auth"]["redirect_uri"],
     )
+
+
+def _criar_state(nonce: str) -> str:
+    """Cria state OAuth auto-contido assinado com HMAC-SHA256.
+
+    O nonce é embutido no payload para ser recuperado no callback sem depender
+    de st.session_state — necessário em ambientes com proxy (Azure App Service)
+    onde o WebSocket pode ser encerrado durante o redirect OAuth.
+    """
+    payload = json.dumps({"nonce": nonce}, separators=(",", ":")).encode()
+    sig = hmac.new(_STATE_KEY, payload, hashlib.sha256).hexdigest()
+    b64 = base64.urlsafe_b64encode(payload).decode().rstrip("=")
+    return f"{b64}.{sig}"
+
+
+def _verificar_state(state_recebido: str) -> "str | None":
+    """Verifica a assinatura HMAC do state e retorna o nonce se válido."""
+    try:
+        b64, sig_recebida = state_recebido.rsplit(".", 1)
+        padding = "=" * (4 - len(b64) % 4)
+        payload = base64.urlsafe_b64decode(b64 + padding)
+        sig_esperada = hmac.new(_STATE_KEY, payload, hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig_recebida, sig_esperada):
+            return None
+        return json.loads(payload).get("nonce")
+    except Exception:
+        return None
 
 
 def _renderizar_tela_login(auth_url):
@@ -223,14 +261,17 @@ def autenticar_usuario():
 
     # 2. Voltando do Azure com ?code=...?
     if "code" in st.query_params:
-        # Validação anti-CSRF: o state que volta tem que bater com o guardado.
-        state_recebido = st.query_params.get("state")
-        state_esperado = st.session_state.pop("oauth_state", None)
-        if not state_esperado or state_recebido != state_esperado:
-            _log.warning("Login rejeitado: state OAuth ausente ou divergente.")
+        # Validação anti-CSRF: verifica assinatura HMAC do state auto-contido.
+        # Não depende de st.session_state (perdido quando o proxy encerra o
+        # WebSocket durante o redirect OAuth — ex.: Azure App Service).
+        state_recebido = st.query_params.get("state", "")
+        nonce_do_state = _verificar_state(state_recebido)
+        if not nonce_do_state:
+            _log.warning("Login rejeitado: state OAuth ausente ou inválido.")
             st.error("Não foi possível validar o login. Tente novamente.")
             st.query_params.clear()
             st.stop()
+        st.session_state["oauth_nonce"] = nonce_do_state
 
         try:
             cliente = _criar_cliente_oauth()
@@ -254,11 +295,9 @@ def autenticar_usuario():
             st.error("Não foi possível concluir o login. Tente novamente.")
             st.stop()
 
-    # 3. Não autenticado: gera state+nonce, guarda na sessão e monta a URL.
-    state = _secrets.token_urlsafe(32)
+    # 3. Não autenticado: gera nonce, embute no state HMAC e monta a URL.
     nonce = _secrets.token_urlsafe(32)
-    st.session_state["oauth_state"] = state
-    st.session_state["oauth_nonce"] = nonce
+    state = _criar_state(nonce)
 
     cliente = _criar_cliente_oauth()
     auth_url, _ = cliente.create_authorization_url(
