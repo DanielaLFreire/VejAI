@@ -1,13 +1,29 @@
+
+
 # Ambiente virtual
 .venv/
 venv/
 env/
+
+# ferramentas de higiene (não pertencem ao repo)
+anonimizar.py
+higiene_mirror.py
+
+# saídas/diretórios de experimento (regeneráveis)
+conjunto_retido/
+procs_com_inicial/
+retido_estrutura/
+deteccoes_vejai.csv
+saida_*.txt
+resultados_*.json
 
 # Cache do Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.pyc
+.pytest_cache/
 
 # Variáveis de ambiente e secrets — NÃO COMMITAR
 .env
@@ -37,3 +53,35 @@ Thumbs.db
 *.pdf
 !exemplos/*.pdf
 mensagem.txt
+teste_vejai.pdf
+VejAI-relatorio-*.pdf
+dataset_estrutura/
+
+# Pesquisa / paper
+saida_*.txt
+metricas_vejai.txt
+predicoes_vejai.csv
+comparacao/
+comparacao_baselines.csv
+manifest.csv
+resultados_peepdf.json
+tabela_baselines_paper.md
+tabelas_paper.tex
+dataset_estrutura.zip
+# ambientes
+.venv/
+.venv_loaders/
+__pycache__/
+*.pyc
+
+# ferramentas de higiene (não pertencem ao repo)
+anonimizar.py
+higiene_mirror.py
+
+# saídas/diretórios de experimento (regeneráveis)
+conjunto_retido/
+procs_com_inicial/
+retido_estrutura/
+deteccoes_vejai.csv
+saida_*.txt
+resultados_*.json
